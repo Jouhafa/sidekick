@@ -15,9 +15,9 @@
 ### Authentication
 
 - [ ] **AUTH-01**: User can sign in via magic link (email — no password)
-- [ ] **AUTH-02**: Owner can invite one collaborator via invite token link
-- [ ] **AUTH-03**: Invited collaborator can join by clicking the invite link (creates account if new)
-- [ ] **AUTH-04**: User session persists across browser refreshes
+- [x] **AUTH-02**: Owner can invite one collaborator via invite token link
+- [x] **AUTH-03**: Invited collaborator can join by clicking the invite link (creates account if new)
+- [x] **AUTH-04**: User session persists across browser refreshes
 
 ### Chat
 
