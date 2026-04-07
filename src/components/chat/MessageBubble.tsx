@@ -1,5 +1,6 @@
 'use client'
 import type { Database } from '@/types/database.types'
+import { ConvertToTaskButton } from '@/components/chat/ConvertToTaskButton'
 
 type Message = Database['public']['Tables']['messages']['Row']
 
@@ -11,7 +12,7 @@ interface Props {
   workspaceId: string
 }
 
-export function MessageBubble({ message, isOwn, displayName }: Props) {
+export function MessageBubble({ message, isOwn, displayName, projectId, workspaceId }: Props) {
   return (
     <div className={`flex ${isOwn ? 'justify-end' : 'justify-start'} mb-2`}>
       <div className="group relative">
@@ -34,6 +35,13 @@ export function MessageBubble({ message, isOwn, displayName }: Props) {
             minute: '2-digit',
           })}
         </span>
+        <ConvertToTaskButton
+          messageContent={message.content}
+          messageId={message.id}
+          projectId={projectId}
+          workspaceId={workspaceId}
+          isConverted={message.converted_to_task_id !== null}
+        />
       </div>
     </div>
   )
