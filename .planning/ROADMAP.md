@@ -106,7 +106,7 @@ Plans:
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 05-01-PLAN.md — Tiptap install (StarterKit + table extensions), note server actions (createNote/updateNote/deleteNote with last-write-wins), NoteEditor with debounced auto-save, NotesList, ProjectPage wiring
+- [x] 05-01-PLAN.md — Tiptap install (StarterKit + table extensions), note server actions (createNote/updateNote/deleteNote with last-write-wins), NoteEditor with debounced auto-save, NotesList, ProjectPage wiring
 - [ ] 05-02-PLAN.md — Supabase Realtime subscription for remote-save propagation (skip if focused), last-edited indicator, Realtime migration for notes table
 **UI hint**: yes
 
