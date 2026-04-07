@@ -16,18 +16,34 @@ const mockRemoveChannel = vi.fn()
 // The channel on() callback registry — lets tests fire postgres_changes manually
 let registeredCallback: ((payload: { new: Message }) => void) | null = null
 
+// Presence sync callback registry — lets tests fire presence sync manually
+let presenceSyncCallback: (() => void) | null = null
+
+// Mock presence state — tests can populate this to simulate presence
+let mockPresenceState: Record<string, Array<{ typing: boolean; userId: string }>> = {}
+
 // Build mockChannel with subscribe referencing itself lazily
 const mockChannel: {
   on: ReturnType<typeof vi.fn>
   subscribe: ReturnType<typeof vi.fn>
   track: ReturnType<typeof vi.fn>
+  untrack: ReturnType<typeof vi.fn>
+  presenceState: ReturnType<typeof vi.fn>
 } = {
   on: vi.fn((_event: string, _filter: unknown, callback: (payload: { new: Message }) => void) => {
-    registeredCallback = callback
+    // For postgres_changes events (string = 'postgres_changes'), capture callback
+    // For presence events (string = 'presence'), capture as presenceSyncCallback
+    if (_event === 'presence') {
+      presenceSyncCallback = callback as unknown as () => void
+    } else {
+      registeredCallback = callback
+    }
     return mockChannel // chainable
   }),
   subscribe: vi.fn(() => mockChannel),
   track: vi.fn(() => mockChannel),
+  untrack: vi.fn(() => mockChannel),
+  presenceState: vi.fn(() => mockPresenceState),
 }
 
 const mockSupabase = {
@@ -84,14 +100,23 @@ const profileMap: Record<string, { displayName: string }> = {
 describe('ChatWindow', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.useRealTimers()
     registeredCallback = null
+    presenceSyncCallback = null
+    mockPresenceState = {}
     // Re-wire mocks after clearAllMocks
     mockChannel.on.mockImplementation((_event: string, _filter: unknown, callback: (payload: { new: Message }) => void) => {
-      registeredCallback = callback
+      if (_event === 'presence') {
+        presenceSyncCallback = callback as unknown as () => void
+      } else {
+        registeredCallback = callback
+      }
       return mockChannel
     })
     mockChannel.subscribe.mockReturnValue(mockChannel)
     mockChannel.track.mockReturnValue(mockChannel)
+    mockChannel.untrack.mockReturnValue(mockChannel)
+    mockChannel.presenceState.mockImplementation(() => mockPresenceState)
     mockInsert.mockResolvedValue({ error: null })
   })
 
@@ -220,5 +245,110 @@ describe('ChatWindow', () => {
 
     // Old project message should be gone
     expect(screen.queryByText('Old project message')).toBeNull()
+  })
+
+  // ---------------------------------------------------------------------------
+  // Presence / Typing tests
+  // ---------------------------------------------------------------------------
+
+  it('calls channel.track with { typing: true } when the input value changes', () => {
+    render(
+      <ChatWindow
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={currentUserId}
+        initialMessages={[]}
+        profileMap={profileMap}
+      />
+    )
+
+    const input = screen.getByPlaceholderText(/message/i)
+    fireEvent.change(input, { target: { value: 'hello' } })
+
+    expect(mockChannel.track).toHaveBeenCalledWith({ typing: true, userId: currentUserId })
+  })
+
+  it('calls channel.track with { typing: false } after the 2000ms debounce timeout fires', () => {
+    vi.useFakeTimers()
+
+    render(
+      <ChatWindow
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={currentUserId}
+        initialMessages={[]}
+        profileMap={profileMap}
+      />
+    )
+
+    const input = screen.getByPlaceholderText(/message/i)
+    fireEvent.change(input, { target: { value: 'typing...' } })
+
+    // Before timeout fires, only typing:true should have been called
+    expect(mockChannel.track).toHaveBeenCalledWith({ typing: true, userId: currentUserId })
+    expect(mockChannel.track).not.toHaveBeenCalledWith({ typing: false, userId: currentUserId })
+
+    // Advance timers by 2000ms
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
+
+    expect(mockChannel.track).toHaveBeenCalledWith({ typing: false, userId: currentUserId })
+
+    vi.useRealTimers()
+  })
+
+  it('TypingIndicator receives otherTyping=true when presence state contains another user with typing:true', async () => {
+    render(
+      <ChatWindow
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={currentUserId}
+        initialMessages={[]}
+        profileMap={profileMap}
+      />
+    )
+
+    // Set presence state for other user typing
+    mockPresenceState = {
+      'some-key': [{ typing: true, userId: 'user-2' }],
+    }
+
+    // Fire the presence sync callback
+    await act(async () => {
+      if (presenceSyncCallback) {
+        presenceSyncCallback()
+      }
+    })
+
+    // TypingIndicator should be visible with Bob's name
+    expect(screen.getByText(/Bob is typing/i)).toBeTruthy()
+  })
+
+  it('TypingIndicator receives otherTyping=false when the other user typing field is false', async () => {
+    render(
+      <ChatWindow
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={currentUserId}
+        initialMessages={[]}
+        profileMap={profileMap}
+      />
+    )
+
+    // Set presence state for other user NOT typing
+    mockPresenceState = {
+      'some-key': [{ typing: false, userId: 'user-2' }],
+    }
+
+    // Fire the presence sync callback
+    await act(async () => {
+      if (presenceSyncCallback) {
+        presenceSyncCallback()
+      }
+    })
+
+    // TypingIndicator should NOT be visible
+    expect(screen.queryByText(/Bob is typing/i)).toBeNull()
   })
 })

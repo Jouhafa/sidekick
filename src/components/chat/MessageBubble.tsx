@@ -7,6 +7,8 @@ interface Props {
   message: Message
   isOwn: boolean
   displayName: string
+  projectId: string
+  workspaceId: string
 }
 
 export function MessageBubble({ message, isOwn, displayName }: Props) {

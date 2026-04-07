@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { MessageBubble } from '@/components/chat/MessageBubble'
+import { TypingIndicator } from '@/components/chat/TypingIndicator'
 import type { Database } from '@/types/database.types'
 
 type Message = Database['public']['Tables']['messages']['Row']
@@ -24,8 +25,14 @@ export function ChatWindow({
   const supabase = createClient()
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [input, setInput] = useState('')
+  const [otherTyping, setOtherTyping] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null)
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // Derive the "other" user's display name from profileMap
+  const otherUserId = Object.keys(profileMap).find((id) => id !== currentUserId)
+  const otherName = otherUserId ? (profileMap[otherUserId]?.displayName ?? 'Someone') : 'Someone'
 
   // Reset messages and subscribe to new project channel on projectId change
   useEffect(() => {
@@ -50,11 +57,21 @@ export function ChatWindow({
           })
         }
       )
+      .on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState<{ typing: boolean; userId: string }>()
+        const others = Object.values(state).flat().filter((p) => p.userId !== currentUserId)
+        setOtherTyping(others.some((p) => p.typing))
+      })
       .subscribe()
 
     channelRef.current = channel
 
     return () => {
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current)
+        typingTimeoutRef.current = null
+      }
+      channel.untrack()
       supabase.removeChannel(channel)
     }
   }, [projectId]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -65,6 +82,15 @@ export function ChatWindow({
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' })
     }
   }, [messages])
+
+  function handleInputChange(value: string) {
+    setInput(value)
+    channelRef.current?.track({ typing: true, userId: currentUserId })
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current)
+    typingTimeoutRef.current = setTimeout(() => {
+      channelRef.current?.track({ typing: false, userId: currentUserId })
+    }, 2000)
+  }
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -117,10 +143,15 @@ export function ChatWindow({
             displayName={
               profileMap[msg.sender_id ?? '']?.displayName ?? 'Someone'
             }
+            projectId={projectId}
+            workspaceId={workspaceId}
           />
         ))}
         <div ref={messagesEndRef} />
       </div>
+
+      {/* Typing indicator */}
+      <TypingIndicator otherTyping={otherTyping} otherName={otherName} />
 
       {/* Input area */}
       <form
@@ -130,7 +161,7 @@ export function ChatWindow({
         <input
           type="text"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => handleInputChange(e.target.value)}
           placeholder="Type a message..."
           className="flex-1 bg-gray-800 text-gray-100 rounded-full px-4 py-2 text-sm outline-none placeholder-gray-500 focus:ring-1 focus:ring-violet-500"
         />

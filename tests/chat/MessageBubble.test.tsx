@@ -20,17 +20,23 @@ const baseMessage: Message = {
   created_at: '2026-04-07T10:30:00.000Z',
 }
 
+// Default required props for MessageBubble (projectId, workspaceId added in 03-02)
+const defaultBubbleProps = {
+  projectId: 'proj-1',
+  workspaceId: 'ws-1',
+}
+
 describe('MessageBubble', () => {
   it('renders message content text', () => {
     render(
-      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" />
+      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" {...defaultBubbleProps} />
     )
     expect(screen.getByText('Hello, world!')).toBeTruthy()
   })
 
   it('applies justify-end and bg-violet-600 when isOwn=true', () => {
     const { container } = render(
-      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" />
+      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" {...defaultBubbleProps} />
     )
     // Outer wrapper has justify-end
     const outerDiv = container.firstChild as HTMLElement
@@ -43,7 +49,7 @@ describe('MessageBubble', () => {
 
   it('applies justify-start and bg-amber-500 when isOwn=false', () => {
     const { container } = render(
-      <MessageBubble message={baseMessage} isOwn={false} displayName="Bob" />
+      <MessageBubble message={baseMessage} isOwn={false} displayName="Bob" {...defaultBubbleProps} />
     )
     const outerDiv = container.firstChild as HTMLElement
     expect(outerDiv.className).toContain('justify-start')
@@ -54,21 +60,21 @@ describe('MessageBubble', () => {
 
   it('shows displayName label above bubble when isOwn=false', () => {
     render(
-      <MessageBubble message={baseMessage} isOwn={false} displayName="Bob" />
+      <MessageBubble message={baseMessage} isOwn={false} displayName="Bob" {...defaultBubbleProps} />
     )
     expect(screen.getByText('Bob')).toBeTruthy()
   })
 
   it('hides displayName label when isOwn=true', () => {
     render(
-      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" />
+      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" {...defaultBubbleProps} />
     )
     expect(screen.queryByText('Alice')).toBeNull()
   })
 
   it('timestamp span has opacity-0 and group-hover:opacity-100 classes', () => {
     const { container } = render(
-      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" />
+      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" {...defaultBubbleProps} />
     )
     const span = container.querySelector('span')
     expect(span).toBeTruthy()
@@ -78,7 +84,7 @@ describe('MessageBubble', () => {
 
   it('timestamp formats created_at via toLocaleTimeString with hour/minute only', () => {
     render(
-      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" />
+      <MessageBubble message={baseMessage} isOwn={true} displayName="Alice" {...defaultBubbleProps} />
     )
     // The created_at is '2026-04-07T10:30:00.000Z'
     // toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) produces locale-specific time
