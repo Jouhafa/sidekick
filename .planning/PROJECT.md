@@ -12,7 +12,8 @@ Two people can go from "hey let's do this" to a shared task in seconds — witho
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Supabase database schema (10 tables) with RLS and TypeScript types — Validated in Phase 01: Foundation
+- [x] Next.js 14 App Router with @supabase/ssr auth (magic link, PKCE, middleware) — Validated in Phase 01: Foundation
 
 ### Active
 
@@ -82,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-07 after initialization*
+*Last updated: 2026-04-07 after Phase 01: Foundation complete*
