@@ -85,11 +85,11 @@ Plans:
   4. A task created from a chat message appears in the Cooking column pre-filled with the message content
   5. Tasks past their due date are visually highlighted as overdue
   6. User can edit or delete any task and see the change reflected for both users in real time
-**Plans**: TBD
+**Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 04-01: TaskBoard client component with Supabase Realtime subscription, task CRUD, status dropdown, assignee toggle, and due date picker
-- [ ] 04-02: Overdue highlighting, tasks-from-messages wired end-to-end, Zustand state keyed by projectId for clean project switching
+- [ ] 04-01-PLAN.md — updateTask + deleteTask server actions, TaskCard component, TaskBoard with Realtime subscription, AddTaskForm, ProjectPage wiring
+- [ ] 04-02-PLAN.md — Zustand taskStore keyed by projectId, overdue highlighting on TaskCard, TaskBoard migrated from useState to store
 **UI hint**: yes
 
 ### Phase 5: Notes
