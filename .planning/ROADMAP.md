@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 01-01-PLAN.md — Supabase CLI setup, full database migration (10 tables), RLS policies, triggers, TypeScript type generation
+- [x] 01-01-PLAN.md — Supabase CLI setup, full database migration (10 tables), RLS policies, triggers, TypeScript type generation
 - [ ] 01-02-PLAN.md — Next.js 14 scaffold, @supabase/ssr client helpers, middleware (getUser), magic link login, PKCE callback, test infrastructure
 
 ### Phase 2: Workspace Shell
@@ -167,7 +167,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 1/2 | In Progress|  |
 | 2. Workspace Shell | 0/2 | Not started | - |
 | 3. Chat | 0/2 | Not started | - |
 | 4. Task Board | 0/2 | Not started | - |

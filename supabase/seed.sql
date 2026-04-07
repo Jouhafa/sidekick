@@ -1,0 +1,6 @@
+-- Seed file for local development
+-- Real seeding requires auth.users rows, which are created via Supabase Auth signup flow.
+-- After signing up two test users locally, use the SQL editor to:
+--   INSERT INTO workspaces (name) VALUES ('Test Workspace');
+--   INSERT INTO workspace_members (workspace_id, user_id, role) VALUES (..., ..., 'owner');
+--   INSERT INTO workspace_members (workspace_id, user_id, role) VALUES (..., ..., 'member');
