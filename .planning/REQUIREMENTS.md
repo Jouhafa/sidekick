@@ -42,8 +42,8 @@
 - [ ] **NOTE-01**: User can create multiple named notes per project
 - [ ] **NOTE-02**: Notes support rich text: bold, italic, headings, bullet lists (Tiptap)
 - [ ] **NOTE-03**: Notes support inline tables (Tiptap table extension)
-- [ ] **NOTE-04**: Both users can edit notes (last-write-wins with `updated_at` conflict detection)
-- [ ] **NOTE-05**: User can delete a note
+- [x] **NOTE-04**: Both users can edit notes (last-write-wins with `updated_at` conflict detection)
+- [x] **NOTE-05**: User can delete a note
 
 ### Goals
 

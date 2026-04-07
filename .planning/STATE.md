@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-04-07T14:15:20.419Z"
-last_activity: 2026-04-07 -- Phase 05 execution started
+stopped_at: Completed 05-notes-02-PLAN.md
+last_updated: "2026-04-07T14:41:31.591Z"
+last_activity: 2026-04-07
 progress:
   total_phases: 8
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 10
-  completed_plans: 8
+  completed_plans: 10
   percent: 0
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-04-07)
 ## Current Position
 
 Phase: 05 (notes) — EXECUTING
-Plan: 1 of 2
-Status: Executing Phase 05
-Last activity: 2026-04-07 -- Phase 05 execution started
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03-chat P02 | 43 | 2 tasks | 11 files |
 | Phase 04-task-board P01 | 550 | 3 tasks | 9 files |
 | Phase 04 P02 | 480 | 2 tasks | 7 files |
+| Phase 05-notes P02 | 9 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,7 @@ Recent decisions affecting current work:
 - [Phase 04-task-board]: TaskCard status dropdown uses requestSubmit() on onChange to auto-submit form — avoids imperative startTransition
 - [Phase 04]: Use mockNow optional prop on TaskCard for deterministic overdue tests — avoids vi.setSystemTime and keeps component API simple
 - [Phase 04]: Zustand store uses Record<string, TaskRow[]> keyed by projectId for complete isolation when switching projects
+- [Phase 05-notes]: useEffect dependency [note.id] only for Realtime resubscription; focus guard !editor?.isFocused prevents cursor jump; lastEdited updated on both remote payload and local save for accurate attribution
 
 ### Pending Todos
 
@@ -105,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T14:05:29.970Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-04-07T14:41:31.588Z
+Stopped at: Completed 05-notes-02-PLAN.md
 Resume file: None
