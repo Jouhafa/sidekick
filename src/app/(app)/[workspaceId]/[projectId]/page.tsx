@@ -81,6 +81,8 @@ export default async function ProjectPage({
         initialNotes={notes ?? []}
         projectId={projectId}
         workspaceId={workspaceId}
+        profileMap={profileMap}
+        currentUserId={user.id}
       />
     </div>
   )

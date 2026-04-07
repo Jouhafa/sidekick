@@ -11,9 +11,17 @@ interface NotesSectionProps {
   initialNotes: NoteRow[]
   projectId: string
   workspaceId: string
+  profileMap: Record<string, { displayName: string }>
+  currentUserId: string
 }
 
-export function NotesSection({ initialNotes, projectId, workspaceId }: NotesSectionProps) {
+export function NotesSection({
+  initialNotes,
+  projectId,
+  workspaceId,
+  profileMap,
+  currentUserId,
+}: NotesSectionProps) {
   const [selectedNote, setSelectedNote] = useState<NoteRow | null>(
     initialNotes[0] ?? null
   )
@@ -34,6 +42,8 @@ export function NotesSection({ initialNotes, projectId, workspaceId }: NotesSect
             note={selectedNote}
             workspaceId={workspaceId}
             projectId={projectId}
+            profileMap={profileMap}
+            currentUserId={currentUserId}
           />
         )}
         {!selectedNote && (

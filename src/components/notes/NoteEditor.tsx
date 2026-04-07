@@ -7,7 +7,8 @@ import { Table } from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
+import { createBrowserClient } from '@supabase/ssr'
 import { updateNote } from '@/actions/note'
 import type { Database, Json } from '@/types/database.types'
 
@@ -17,12 +18,27 @@ interface NoteEditorProps {
   note: NoteRow
   workspaceId: string
   projectId: string
+  profileMap: Record<string, { displayName: string }>
+  currentUserId: string
   isFocusedRef?: React.MutableRefObject<boolean>
 }
 
-export function NoteEditor({ note, workspaceId, projectId, isFocusedRef }: NoteEditorProps) {
+export function NoteEditor({
+  note,
+  workspaceId,
+  projectId,
+  profileMap,
+  currentUserId,
+  isFocusedRef,
+}: NoteEditorProps) {
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [localUpdatedAt, setLocalUpdatedAt] = useState(note.updated_at)
+  const [lastEdited, setLastEdited] = useState<{
+    updatedBy: string | null
+    updatedAt: string
+  } | null>(
+    note.updated_by ? { updatedBy: note.updated_by, updatedAt: note.updated_at } : null
+  )
 
   const editor = useEditor({
     extensions: [
@@ -53,10 +69,45 @@ export function NoteEditor({ note, workspaceId, projectId, isFocusedRef }: NoteE
           editor.getJSON() as Json,
           localUpdatedAt
         )
-        setLocalUpdatedAt(new Date().toISOString())
+        const now = new Date().toISOString()
+        setLocalUpdatedAt(now)
+        setLastEdited({ updatedBy: currentUserId, updatedAt: now })
       }, 500)
     },
   })
+
+  // Supabase Realtime subscription — resubscribe when selected note changes
+  useEffect(() => {
+    const supabase = createBrowserClient<Database>(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+
+    const channel = supabase
+      .channel(`note:${note.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'notes',
+          filter: `id=eq.${note.id}`,
+        },
+        (payload) => {
+          const remote = payload.new as NoteRow
+          if (!editor?.isFocused && remote.content) {
+            editor?.commands.setContent(remote.content as Content)
+            setLocalUpdatedAt(remote.updated_at)
+            setLastEdited({ updatedBy: remote.updated_by, updatedAt: remote.updated_at })
+          }
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [note.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex-1 flex flex-col bg-gray-800 rounded-lg overflow-hidden">
@@ -68,6 +119,13 @@ export function NoteEditor({ note, workspaceId, projectId, isFocusedRef }: NoteE
           editor={editor}
           className="prose prose-invert prose-sm max-w-none focus:outline-none min-h-full"
         />
+        {lastEdited && (
+          <p className="text-xs text-gray-500 mt-2">
+            Last edited by{' '}
+            {profileMap[lastEdited.updatedBy ?? '']?.displayName ?? 'Someone'}{' '}
+            at {new Date(lastEdited.updatedAt).toLocaleTimeString()}
+          </p>
+        )}
       </div>
     </div>
   )
