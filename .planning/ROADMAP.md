@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 1: Foundation** - Supabase schema, RLS policies, Next.js scaffold, and magic link auth
 - [x] **Phase 2: Workspace Shell** - Workspace creation, invite flow, project CRUD, sidebar, and URL routing (completed 2026-04-07)
 - [ ] **Phase 3: Chat** - Real-time MSN-style chat with typing indicator and message-to-task conversion
-- [ ] **Phase 4: Task Board** - Cooking/Shipping/Shipped kanban with full task CRUD and real-time sync
+- [x] **Phase 4: Task Board** - Cooking/Shipping/Shipped kanban with full task CRUD and real-time sync (completed 2026-04-07)
 - [ ] **Phase 5: Notes** - Tiptap rich-text editor with tables, debounced auto-save, and last-write-wins sync
 - [ ] **Phase 6: Goals** - Project goals with target dates, progress bars, and per-user task overview
 - [ ] **Phase 7: WhatsApp Reminders** - Twilio sandbox opt-in onboarding and Vercel Cron due-date alerts
@@ -89,7 +89,7 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md — updateTask + deleteTask server actions, TaskCard component, TaskBoard with Realtime subscription, AddTaskForm, ProjectPage wiring
-- [ ] 04-02-PLAN.md — Zustand taskStore keyed by projectId, overdue highlighting on TaskCard, TaskBoard migrated from useState to store
+- [x] 04-02-PLAN.md — Zustand taskStore keyed by projectId, overdue highlighting on TaskCard, TaskBoard migrated from useState to store
 **UI hint**: yes
 
 ### Phase 5: Notes
@@ -170,7 +170,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | 1. Foundation | 1/2 | In Progress|  |
 | 2. Workspace Shell | 2/2 | Complete   | 2026-04-07 |
 | 3. Chat | 1/2 | In Progress|  |
-| 4. Task Board | 1/2 | In Progress|  |
+| 4. Task Board | 2/2 | Complete   | 2026-04-07 |
 | 5. Notes | 0/2 | Not started | - |
 | 6. Goals | 0/2 | Not started | - |
 | 7. WhatsApp Reminders | 0/2 | Not started | - |
