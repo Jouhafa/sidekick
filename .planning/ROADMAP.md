@@ -67,11 +67,11 @@ Plans:
   4. Hovering over a message reveals its timestamp
   5. Tapping "Make task" on any message opens a pre-filled task creation panel with the message text
   6. Switching projects clears the chat window and loads only that project's messages
-**Plans**: TBD
+**Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 03-01: ChatWindow client component with Supabase Realtime subscription, message send/display, and MSN-style bubble styling
-- [ ] 03-02: Typing indicator (Supabase Presence), timestamp-on-hover, and ConvertToTaskButton (pre-fills task from message)
+- [ ] 03-01-PLAN.md — Migration (supabase_realtime publication), ChatWindow with Realtime subscription + optimistic send, MSN-style per-user bubble colors, timestamp-on-hover
+- [ ] 03-02-PLAN.md — Typing indicator (Supabase Presence), ConvertToTaskButton with pre-filled panel, createTask server action
 **UI hint**: yes
 
 ### Phase 4: Task Board
