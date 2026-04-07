@@ -7,8 +7,8 @@
 
 ### Workspace
 
-- [ ] **WORK-01**: User can create a named workspace (one workspace per account in v1)
-- [ ] **WORK-02**: User can create multiple projects within a workspace
+- [x] **WORK-01**: User can create a named workspace (one workspace per account in v1)
+- [x] **WORK-02**: User can create multiple projects within a workspace
 - [ ] **WORK-03**: User can switch between projects via sidebar
 - [ ] **WORK-04**: Each project has its own chat, notes, tasks, and goals — no cross-project bleed
 

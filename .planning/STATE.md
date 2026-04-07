@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-foundation-01-02-PLAN.md
-last_updated: "2026-04-07T08:45:52.542Z"
+stopped_at: Completed 02-workspace-shell-02-01-PLAN.md
+last_updated: "2026-04-07T10:44:40.194Z"
 last_activity: 2026-04-07
 progress:
   total_phases: 8
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 4
+  completed_plans: 3
   percent: 0
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Two people can go from "hey let's do this" to a shared task in seconds — without switching apps.
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 02 — workspace-shell
 
 ## Current Position
 
-Phase: 2 of 8 (workspace shell)
-Plan: Not started
+Phase: 02 (workspace-shell) — EXECUTING
+Plan: 2 of 2
 Status: Ready to execute
 Last activity: 2026-04-07
 
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-foundation P02 | 8 | 2 tasks | 19 files |
+| Phase 02-workspace-shell P01 | 19 | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: Bootstrap Next.js 14 manually to preserve existing Supabase CLI package.json setup
 - [Phase 01-foundation]: Tailwind v3 (not v4) and TypeScript v5 (not v6) for Next.js 14 compatibility
 - [Phase 01-foundation]: Use getUser() not getSession() in middleware — getSession() uses stale cached token, sessions expire silently after 1 hour
+- [Phase 02-workspace-shell]: Service role client factory pattern: createServiceClient() checks for env var at call time, throws if missing
+- [Phase 02-workspace-shell]: createWorkspace redirects to /{workspaceId} not / to avoid redirect loop on fresh membership
+- [Phase 02-workspace-shell]: Invite token generation delegated entirely to DB default — encode(gen_random_bytes(32), hex)
 
 ### Pending Todos
 
@@ -84,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T08:38:52.338Z
-Stopped at: Completed 01-foundation-01-02-PLAN.md
+Last session: 2026-04-07T10:44:40.192Z
+Stopped at: Completed 02-workspace-shell-02-01-PLAN.md
 Resume file: None

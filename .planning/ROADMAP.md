@@ -52,7 +52,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Workspace creation on first login, invite flow (invites table + /api/invites/accept route handler)
+- [x] 02-01: Workspace creation on first login, invite flow (invites table + /api/invites/accept route handler)
 - [ ] 02-02: Project CRUD, app shell layout with sidebar, project switcher, and /[projectId] URL routing
 **UI hint**: yes
 
@@ -168,7 +168,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 1/2 | In Progress|  |
-| 2. Workspace Shell | 0/2 | Not started | - |
+| 2. Workspace Shell | 1/2 | In Progress|  |
 | 3. Chat | 0/2 | Not started | - |
 | 4. Task Board | 0/2 | Not started | - |
 | 5. Notes | 0/2 | Not started | - |
