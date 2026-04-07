@@ -24,6 +24,7 @@ Two people can go from "hey let's do this" to a shared task in seconds — witho
 - [ ] Each project has a goals + task overview (target date, assigned tasks, progress)
 - [ ] Reminders are sent via WhatsApp when a task is due (Twilio personal numbers)
 - [ ] UI is dark-mode, minimal, warm gradient accents — sharp and chill
+- [ ] Chat UI has MSN Messenger energy: per-user colored bubbles, typing indicator, timestamps on hover, nudge/reaction button
 
 ### Out of Scope
 
@@ -61,6 +62,7 @@ Two people can go from "hey let's do this" to a shared task in seconds — witho
 | 2-user workspace (v1) | Avoids role/permission complexity; fits exact use case | — Pending |
 | Twilio WhatsApp sandbox | No business account needed; cheap; good enough for two personal numbers | — Pending |
 | Dark mode with warm accents | Chill/gen-Z aesthetic, not corporate — consistent with side-hustle vibe | — Pending |
+| MSN-style chat UI | Colorful per-user bubbles, typing indicator, nudge button — nostalgic but functional | — Pending |
 
 ## Evolution
 
