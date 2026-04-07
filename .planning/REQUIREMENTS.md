@@ -24,8 +24,8 @@
 - [x] **CHAT-01**: Both users see messages in real time (Supabase Realtime)
 - [x] **CHAT-02**: Chat is scoped to the active project
 - [x] **CHAT-03**: Each user's messages appear in a distinct color (MSN-style per-user bubbles)
-- [ ] **CHAT-04**: Typing indicator shows when the other person is composing a message
-- [ ] **CHAT-05**: Any message has a "Make task" button — tapping it opens a pre-filled task creation panel
+- [x] **CHAT-04**: Typing indicator shows when the other person is composing a message
+- [x] **CHAT-05**: Any message has a "Make task" button — tapping it opens a pre-filled task creation panel
 - [x] **CHAT-06**: Timestamps shown on message hover
 
 ### Tasks

@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 03-01-PLAN.md — chat foundation, ChatWindow + MessageBubble with Realtime
-last_updated: "2026-04-07T12:36:36.977Z"
+status: verifying
+stopped_at: Completed 03-02-PLAN.md — typing indicator, ConvertToTaskButton, createTask server action
+last_updated: "2026-04-07T13:27:15.920Z"
 last_activity: 2026-04-07
 progress:
   total_phases: 8
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
   percent: 0
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-04-07)
 
 Phase: 03 (chat) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
@@ -56,6 +56,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02-workspace-shell P01 | 19 | 3 tasks | 8 files |
 | Phase 02-workspace-shell P02 | 35 | 3 tasks | 9 files |
 | Phase 03-chat P01 | 25 | 2 tasks | 6 files |
+| Phase 03-chat P02 | 43 | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 03-chat]: Migration must be applied via 'supabase db push' after linking project — local CLI not linked in dev environment
 - [Phase 03-chat]: scrollIntoView guarded with typeof check — jsdom doesn't implement it, optional chain throws TypeError; guard keeps tests clean
 - [Phase 03-chat]: ChatWindow channel stored in useRef — prevents Strict Mode double-subscription cleanup race
+- [Phase 03-chat]: Presence listener added to same channel chain as postgres_changes — prevents TooManyChannels errors
+- [Phase 03-chat]: channelRef.current?.track() used inside handleInputChange for deferred ref access to avoid stale closure on debounce timeout
 
 ### Pending Todos
 
@@ -96,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T12:36:36.974Z
-Stopped at: Completed 03-01-PLAN.md — chat foundation, ChatWindow + MessageBubble with Realtime
+Last session: 2026-04-07T13:27:15.918Z
+Stopped at: Completed 03-02-PLAN.md — typing indicator, ConvertToTaskButton, createTask server action
 Resume file: None

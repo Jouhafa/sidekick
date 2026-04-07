@@ -71,7 +71,7 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md — Migration (supabase_realtime publication), ChatWindow with Realtime subscription + optimistic send, MSN-style per-user bubble colors, timestamp-on-hover
-- [ ] 03-02-PLAN.md — Typing indicator (Supabase Presence), ConvertToTaskButton with pre-filled panel, createTask server action
+- [x] 03-02-PLAN.md — Typing indicator (Supabase Presence), ConvertToTaskButton with pre-filled panel, createTask server action
 **UI hint**: yes
 
 ### Phase 4: Task Board
