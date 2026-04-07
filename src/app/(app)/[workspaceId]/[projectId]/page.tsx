@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { ChatWindow } from '@/components/chat/ChatWindow'
+import { TaskBoard } from '@/components/tasks/TaskBoard'
 
 export default async function ProjectPage({
   params,
@@ -38,13 +39,34 @@ export default async function ProjectPage({
     }
   }
 
+  // Fetch initial tasks ordered ascending by created_at
+  const { data: tasks } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('project_id', projectId)
+    .order('created_at', { ascending: true })
+
+  // Determine collaboratorId: the workspace member that is NOT the current user
+  const collaboratorId =
+    (members ?? []).find((m) => m.user_id !== user.id)?.user_id ?? null
+
   return (
-    <ChatWindow
-      projectId={projectId}
-      workspaceId={workspaceId}
-      currentUserId={user.id}
-      initialMessages={messages ?? []}
-      profileMap={profileMap}
-    />
+    <div className="grid grid-cols-2 gap-4 h-full">
+      <ChatWindow
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={user.id}
+        initialMessages={messages ?? []}
+        profileMap={profileMap}
+      />
+      <TaskBoard
+        projectId={projectId}
+        workspaceId={workspaceId}
+        currentUserId={user.id}
+        initialTasks={tasks ?? []}
+        profileMap={profileMap}
+        collaboratorId={collaboratorId}
+      />
+    </div>
   )
 }

@@ -3,6 +3,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import type { Database } from '@/types/database.types'
+
+type TaskUpdate = Database['public']['Tables']['tasks']['Update']
 
 export async function createTask(
   projectId: string,
@@ -66,8 +69,8 @@ export async function updateTask(
     throw new Error(`Invalid status: ${status}`)
   }
 
-  const fields: Record<string, string | null> = {}
-  if (status) fields.status = status
+  const fields: TaskUpdate = {}
+  if (status) fields.status = status as Database['public']['Enums']['task_status']
   if (title?.trim()) fields.title = title.trim()
   if (assigneeId) fields.assignee_id = assigneeId
   if (dueDate) fields.due_date = dueDate
