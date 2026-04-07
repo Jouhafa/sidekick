@@ -30,12 +30,12 @@
 
 ### Tasks
 
-- [ ] **TASK-01**: User can create a task with title, description, assignee (self or collaborator), and due date
-- [ ] **TASK-02**: Tasks are displayed in a 3-column status board: Cooking / Shipping / Shipped
-- [ ] **TASK-03**: User can move a task between statuses (tap or drag)
+- [x] **TASK-01**: User can create a task with title, description, assignee (self or collaborator), and due date
+- [x] **TASK-02**: Tasks are displayed in a 3-column status board: Cooking / Shipping / Shipped
+- [x] **TASK-03**: User can move a task between statuses (tap or drag)
 - [ ] **TASK-04**: Tasks created from chat messages are pre-filled with the message content
 - [ ] **TASK-05**: Tasks past their due date are visually highlighted as overdue
-- [ ] **TASK-06**: User can edit or delete any task in their workspace
+- [x] **TASK-06**: User can edit or delete any task in their workspace
 
 ### Notes
 

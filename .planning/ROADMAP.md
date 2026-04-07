@@ -88,7 +88,7 @@ Plans:
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 04-01-PLAN.md — updateTask + deleteTask server actions, TaskCard component, TaskBoard with Realtime subscription, AddTaskForm, ProjectPage wiring
+- [x] 04-01-PLAN.md — updateTask + deleteTask server actions, TaskCard component, TaskBoard with Realtime subscription, AddTaskForm, ProjectPage wiring
 - [ ] 04-02-PLAN.md — Zustand taskStore keyed by projectId, overdue highlighting on TaskCard, TaskBoard migrated from useState to store
 **UI hint**: yes
 
@@ -170,7 +170,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | 1. Foundation | 1/2 | In Progress|  |
 | 2. Workspace Shell | 2/2 | Complete   | 2026-04-07 |
 | 3. Chat | 1/2 | In Progress|  |
-| 4. Task Board | 0/2 | Not started | - |
+| 4. Task Board | 1/2 | In Progress|  |
 | 5. Notes | 0/2 | Not started | - |
 | 6. Goals | 0/2 | Not started | - |
 | 7. WhatsApp Reminders | 0/2 | Not started | - |

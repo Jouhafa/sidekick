@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 03-02-PLAN.md — typing indicator, ConvertToTaskButton, createTask server action
-last_updated: "2026-04-07T13:32:46.792Z"
+status: executing
+stopped_at: Completed 04-01-PLAN.md — Task Board with Realtime sync, TaskCard, TaskBoard, AddTaskForm
+last_updated: "2026-04-07T13:57:41.193Z"
 last_activity: 2026-04-07
 progress:
   total_phases: 8
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
   percent: 0
 ---
 
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Two people can go from "hey let's do this" to a shared task in seconds — without switching apps.
-**Current focus:** Phase 03 — chat
+**Current focus:** Phase 04 — task-board
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
-Status: Phase complete — ready for verification
+Phase: 04 (task-board) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
 Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
@@ -57,6 +57,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02-workspace-shell P02 | 35 | 3 tasks | 9 files |
 | Phase 03-chat P01 | 25 | 2 tasks | 6 files |
 | Phase 03-chat P02 | 43 | 2 tasks | 11 files |
+| Phase 04-task-board P01 | 550 | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,8 @@ Recent decisions affecting current work:
 - [Phase 03-chat]: ChatWindow channel stored in useRef — prevents Strict Mode double-subscription cleanup race
 - [Phase 03-chat]: Presence listener added to same channel chain as postgres_changes — prevents TooManyChannels errors
 - [Phase 03-chat]: channelRef.current?.track() used inside handleInputChange for deferred ref access to avoid stale closure on debounce timeout
+- [Phase 04-task-board]: Use Database['public']['Tables']['tasks']['Update'] type for updateTask fields to satisfy Supabase strict generics
+- [Phase 04-task-board]: TaskCard status dropdown uses requestSubmit() on onChange to auto-submit form — avoids imperative startTransition
 
 ### Pending Todos
 
@@ -99,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T13:27:15.918Z
-Stopped at: Completed 03-02-PLAN.md — typing indicator, ConvertToTaskButton, createTask server action
+Last session: 2026-04-07T13:57:41.191Z
+Stopped at: Completed 04-01-PLAN.md — Task Board with Realtime sync, TaskCard, TaskBoard, AddTaskForm
 Resume file: None
