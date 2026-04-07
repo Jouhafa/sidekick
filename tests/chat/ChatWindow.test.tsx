@@ -16,13 +16,18 @@ const mockRemoveChannel = vi.fn()
 // The channel on() callback registry — lets tests fire postgres_changes manually
 let registeredCallback: ((payload: { new: Message }) => void) | null = null
 
-const mockChannel = {
+// Build mockChannel with subscribe referencing itself lazily
+const mockChannel: {
+  on: ReturnType<typeof vi.fn>
+  subscribe: ReturnType<typeof vi.fn>
+  track: ReturnType<typeof vi.fn>
+} = {
   on: vi.fn((_event: string, _filter: unknown, callback: (payload: { new: Message }) => void) => {
     registeredCallback = callback
     return mockChannel // chainable
   }),
-  subscribe: mockSubscribe.mockReturnValue(mockChannel),
-  track: vi.fn().mockReturnValue(mockChannel),
+  subscribe: vi.fn(() => mockChannel),
+  track: vi.fn(() => mockChannel),
 }
 
 const mockSupabase = {
@@ -80,8 +85,13 @@ describe('ChatWindow', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     registeredCallback = null
-    // Re-register subscribe mock
+    // Re-wire mocks after clearAllMocks
+    mockChannel.on.mockImplementation((_event: string, _filter: unknown, callback: (payload: { new: Message }) => void) => {
+      registeredCallback = callback
+      return mockChannel
+    })
     mockChannel.subscribe.mockReturnValue(mockChannel)
+    mockChannel.track.mockReturnValue(mockChannel)
     mockInsert.mockResolvedValue({ error: null })
   })
 
