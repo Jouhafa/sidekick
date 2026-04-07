@@ -33,11 +33,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Accessing any app route without a session redirects to login (middleware is protecting all routes)
   4. Two separate browser sessions with two different accounts cannot read each other's data (RLS verified manually)
   5. TypeScript types are generated from the Supabase schema with zero type errors in the codebase
-**Plans**: TBD
+**Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 01-01: Supabase project setup, full database schema migration (all 9 tables), and RLS policies
-- [ ] 01-02: Next.js 14 scaffold with @supabase/ssr client helpers, middleware, and magic link login page
+- [ ] 01-01-PLAN.md — Supabase CLI setup, full database migration (10 tables), RLS policies, triggers, TypeScript type generation
+- [ ] 01-02-PLAN.md — Next.js 14 scaffold, @supabase/ssr client helpers, middleware (getUser), magic link login, PKCE callback, test infrastructure
 
 ### Phase 2: Workspace Shell
 **Goal**: Users can create a workspace, invite their collaborator, and navigate between multiple projects
