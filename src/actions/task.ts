@@ -43,3 +43,50 @@ export async function createTask(
 
   revalidatePath(`/${workspaceId}/${projectId}`)
 }
+
+export async function updateTask(
+  taskId: string,
+  workspaceId: string,
+  projectId: string,
+  formData: FormData
+) {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
+
+  const status = formData.get('status') as string | null
+  const title = formData.get('title') as string | null
+  const assigneeId = formData.get('assignee_id') as string | null
+  const dueDate = formData.get('due_date') as string | null
+
+  const validStatuses = ['cooking', 'shipping', 'shipped'] as const
+  type TaskStatus = typeof validStatuses[number]
+
+  if (status && !validStatuses.includes(status as TaskStatus)) {
+    throw new Error(`Invalid status: ${status}`)
+  }
+
+  const fields: Record<string, string | null> = {}
+  if (status) fields.status = status
+  if (title?.trim()) fields.title = title.trim()
+  if (assigneeId) fields.assignee_id = assigneeId
+  if (dueDate) fields.due_date = dueDate
+
+  await supabase.from('tasks').update(fields).eq('id', taskId)
+
+  revalidatePath(`/${workspaceId}/${projectId}`)
+}
+
+export async function deleteTask(
+  taskId: string,
+  workspaceId: string,
+  projectId: string
+) {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
+
+  await supabase.from('tasks').delete().eq('id', taskId)
+
+  revalidatePath(`/${workspaceId}/${projectId}`)
+}
