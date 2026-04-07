@@ -46,6 +46,8 @@ function buildChainableMock(overrides: {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  // Default: redirect throws so execution stops — matches Next.js internal behavior
+  mockRedirect.mockImplementation((url: string) => { throw new Error(`REDIRECT:${url}`) })
 })
 
 describe('createProject', () => {
@@ -56,7 +58,8 @@ describe('createProject', () => {
     const formData = new FormData()
     formData.append('name', 'New Feature')
 
-    await createProject('ws-uuid', formData)
+    // redirect throws internally — action will reject
+    await expect(createProject('ws-uuid', formData)).rejects.toThrow('REDIRECT:/ws-uuid/proj-uuid')
 
     expect(fromMock).toHaveBeenCalledWith('projects')
     expect(insertMock).toHaveBeenCalledWith({
@@ -77,8 +80,7 @@ describe('createProject', () => {
     const formData = new FormData()
     formData.append('name', 'New Feature')
 
-    await createProject('ws-uuid', formData)
-
+    await expect(createProject('ws-uuid', formData)).rejects.toThrow('REDIRECT:/login')
     expect(mockRedirect).toHaveBeenCalledWith('/login')
   })
 })
@@ -88,12 +90,16 @@ describe('updateProject', () => {
     const { mockClient, fromMock, updateMock, eqMock } = buildChainableMock()
     mockCreateClient.mockReturnValue(mockClient as any)
 
+    // updateProject does not redirect on success — no throw expected
+    mockRedirect.mockImplementation(() => { throw new Error('unexpected redirect') })
+
     await updateProject('proj-uuid', 'ws-uuid', { name: 'Renamed' })
 
     expect(fromMock).toHaveBeenCalledWith('projects')
     expect(updateMock).toHaveBeenCalledWith({ name: 'Renamed' })
     expect(eqMock).toHaveBeenCalledWith('id', 'proj-uuid')
     expect(mockRevalidatePath).toHaveBeenCalledWith('/ws-uuid', 'layout')
+    expect(mockRedirect).not.toHaveBeenCalled()
   })
 })
 
@@ -102,7 +108,7 @@ describe('deleteProject', () => {
     const { mockClient, fromMock, updateMock, eqMock } = buildChainableMock()
     mockCreateClient.mockReturnValue(mockClient as any)
 
-    await deleteProject('proj-uuid', 'ws-uuid')
+    await expect(deleteProject('proj-uuid', 'ws-uuid')).rejects.toThrow('REDIRECT:/ws-uuid')
 
     expect(fromMock).toHaveBeenCalledWith('projects')
     // Soft delete — update sets archived_at, does NOT hard-delete the row
