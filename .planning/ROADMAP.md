@@ -70,7 +70,7 @@ Plans:
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [ ] 03-01-PLAN.md — Migration (supabase_realtime publication), ChatWindow with Realtime subscription + optimistic send, MSN-style per-user bubble colors, timestamp-on-hover
+- [x] 03-01-PLAN.md — Migration (supabase_realtime publication), ChatWindow with Realtime subscription + optimistic send, MSN-style per-user bubble colors, timestamp-on-hover
 - [ ] 03-02-PLAN.md — Typing indicator (Supabase Presence), ConvertToTaskButton with pre-filled panel, createTask server action
 **UI hint**: yes
 
@@ -169,7 +169,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 |-------|----------------|--------|-----------|
 | 1. Foundation | 1/2 | In Progress|  |
 | 2. Workspace Shell | 2/2 | Complete   | 2026-04-07 |
-| 3. Chat | 0/2 | Not started | - |
+| 3. Chat | 1/2 | In Progress|  |
 | 4. Task Board | 0/2 | Not started | - |
 | 5. Notes | 0/2 | Not started | - |
 | 6. Goals | 0/2 | Not started | - |

@@ -9,8 +9,8 @@
 
 - [x] **WORK-01**: User can create a named workspace (one workspace per account in v1)
 - [x] **WORK-02**: User can create multiple projects within a workspace
-- [ ] **WORK-03**: User can switch between projects via sidebar
-- [ ] **WORK-04**: Each project has its own chat, notes, tasks, and goals — no cross-project bleed
+- [x] **WORK-03**: User can switch between projects via sidebar
+- [x] **WORK-04**: Each project has its own chat, notes, tasks, and goals — no cross-project bleed
 
 ### Authentication
 
@@ -21,12 +21,12 @@
 
 ### Chat
 
-- [ ] **CHAT-01**: Both users see messages in real time (Supabase Realtime)
-- [ ] **CHAT-02**: Chat is scoped to the active project
-- [ ] **CHAT-03**: Each user's messages appear in a distinct color (MSN-style per-user bubbles)
+- [x] **CHAT-01**: Both users see messages in real time (Supabase Realtime)
+- [x] **CHAT-02**: Chat is scoped to the active project
+- [x] **CHAT-03**: Each user's messages appear in a distinct color (MSN-style per-user bubbles)
 - [ ] **CHAT-04**: Typing indicator shows when the other person is composing a message
 - [ ] **CHAT-05**: Any message has a "Make task" button — tapping it opens a pre-filled task creation panel
-- [ ] **CHAT-06**: Timestamps shown on message hover
+- [x] **CHAT-06**: Timestamps shown on message hover
 
 ### Tasks
 

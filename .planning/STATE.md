@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 02-02-PLAN.md — Phase 2 workspace shell complete
-last_updated: "2026-04-07T12:08:35.469Z"
+status: executing
+stopped_at: Completed 03-01-PLAN.md — chat foundation, ChatWindow + MessageBubble with Realtime
+last_updated: "2026-04-07T12:36:36.977Z"
 last_activity: 2026-04-07
 progress:
   total_phases: 8
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 6
+  completed_plans: 5
   percent: 0
 ---
 
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Two people can go from "hey let's do this" to a shared task in seconds — without switching apps.
-**Current focus:** Phase 02 — workspace-shell
+**Current focus:** Phase 03 — chat
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
-Status: Phase complete — ready for verification
+Phase: 03 (chat) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
 Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
@@ -55,6 +55,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-foundation P02 | 8 | 2 tasks | 19 files |
 | Phase 02-workspace-shell P01 | 19 | 3 tasks | 8 files |
 | Phase 02-workspace-shell P02 | 35 | 3 tasks | 9 files |
+| Phase 03-chat P01 | 25 | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,9 @@ Recent decisions affecting current work:
 - [Phase 02-workspace-shell]: Soft delete for projects: archived_at preserves referential integrity for Phase 3+ feature data
 - [Phase 02-workspace-shell]: Sidebar is Client Component for usePathname; workspace layout stays Server Component passing projects[] as props
 - [Phase 02-workspace-shell]: /api routes excluded from middleware auth redirect — invite accept and future API routes manage their own auth
+- [Phase 03-chat]: Migration must be applied via 'supabase db push' after linking project — local CLI not linked in dev environment
+- [Phase 03-chat]: scrollIntoView guarded with typeof check — jsdom doesn't implement it, optional chain throws TypeError; guard keeps tests clean
+- [Phase 03-chat]: ChatWindow channel stored in useRef — prevents Strict Mode double-subscription cleanup race
 
 ### Pending Todos
 
@@ -92,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T11:27:19.131Z
-Stopped at: Completed 02-02-PLAN.md — Phase 2 workspace shell complete
+Last session: 2026-04-07T12:36:36.974Z
+Stopped at: Completed 03-01-PLAN.md — chat foundation, ChatWindow + MessageBubble with Realtime
 Resume file: None
