@@ -97,13 +97,12 @@ describe('updateNote', () => {
     const serverTimestamp = '2024-01-01T10:00:00Z'
     const localTimestamp = '2024-01-01T10:00:01Z' // local is newer
 
-    const selectEqMock = vi.fn().mockResolvedValue({
-      data: { updated_at: serverTimestamp },
-      error: null,
-    })
-    const singleMock = vi.fn().mockReturnValue({ data: { updated_at: serverTimestamp }, error: null })
+    // Chain: .from('notes').select('updated_at').eq('id', noteId).single()
+    const singleMock = vi.fn().mockResolvedValue({ data: { updated_at: serverTimestamp }, error: null })
+    const selectEqMock = vi.fn().mockReturnValue({ single: singleMock })
     const selectQueryMock = vi.fn().mockReturnValue({ eq: selectEqMock })
 
+    // Chain: .from('notes').update({...}).eq('id', noteId)
     const updateEqMock = vi.fn().mockResolvedValue({ error: null })
     const updateMock = vi.fn().mockReturnValue({ eq: updateEqMock })
 
@@ -116,9 +115,6 @@ describe('updateNote', () => {
       }
       return {}
     })
-
-    // selectEqMock returns single row
-    selectEqMock.mockResolvedValue({ data: { updated_at: serverTimestamp }, error: null })
 
     const mockClient = {
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'user-uuid' } } }) },
@@ -140,10 +136,9 @@ describe('updateNote', () => {
     const serverTimestamp = '2024-01-01T10:00:02Z' // server is newer
     const localTimestamp = '2024-01-01T10:00:00Z'
 
-    const selectEqMock = vi.fn().mockResolvedValue({
-      data: { updated_at: serverTimestamp },
-      error: null,
-    })
+    // Chain: .from('notes').select('updated_at').eq('id', noteId).single()
+    const singleMock = vi.fn().mockResolvedValue({ data: { updated_at: serverTimestamp }, error: null })
+    const selectEqMock = vi.fn().mockReturnValue({ single: singleMock })
     const selectQueryMock = vi.fn().mockReturnValue({ eq: selectEqMock })
 
     const updateMock = vi.fn()
