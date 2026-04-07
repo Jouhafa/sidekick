@@ -13,7 +13,7 @@ Sidekick is built in eight phases that follow a strict dependency chain. The fou
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation** - Supabase schema, RLS policies, Next.js scaffold, and magic link auth
-- [ ] **Phase 2: Workspace Shell** - Workspace creation, invite flow, project CRUD, sidebar, and URL routing
+- [x] **Phase 2: Workspace Shell** - Workspace creation, invite flow, project CRUD, sidebar, and URL routing (completed 2026-04-07)
 - [ ] **Phase 3: Chat** - Real-time MSN-style chat with typing indicator and message-to-task conversion
 - [ ] **Phase 4: Task Board** - Cooking/Shipping/Shipped kanban with full task CRUD and real-time sync
 - [ ] **Phase 5: Notes** - Tiptap rich-text editor with tables, debounced auto-save, and last-write-wins sync
@@ -53,7 +53,7 @@ Plans:
 
 Plans:
 - [x] 02-01: Workspace creation on first login, invite flow (invites table + /api/invites/accept route handler)
-- [ ] 02-02: Project CRUD, app shell layout with sidebar, project switcher, and /[projectId] URL routing
+- [x] 02-02: Project CRUD, app shell layout with sidebar, project switcher, and /[projectId] URL routing
 **UI hint**: yes
 
 ### Phase 3: Chat
@@ -168,7 +168,7 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 1/2 | In Progress|  |
-| 2. Workspace Shell | 1/2 | In Progress|  |
+| 2. Workspace Shell | 2/2 | Complete   | 2026-04-07 |
 | 3. Chat | 0/2 | Not started | - |
 | 4. Task Board | 0/2 | Not started | - |
 | 5. Notes | 0/2 | Not started | - |

@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-workspace-shell-02-01-PLAN.md
-last_updated: "2026-04-07T10:44:40.194Z"
+status: verifying
+stopped_at: Completed 02-02-PLAN.md — Phase 2 workspace shell complete
+last_updated: "2026-04-07T12:08:35.469Z"
 last_activity: 2026-04-07
 progress:
   total_phases: 8
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-04-07)
 
 ## Current Position
 
-Phase: 02 (workspace-shell) — EXECUTING
-Plan: 2 of 2
-Status: Ready to execute
+Phase: 3
+Plan: Not started
+Status: Phase complete — ready for verification
 Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
@@ -54,6 +54,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-foundation P02 | 8 | 2 tasks | 19 files |
 | Phase 02-workspace-shell P01 | 19 | 3 tasks | 8 files |
+| Phase 02-workspace-shell P02 | 35 | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - [Phase 02-workspace-shell]: Service role client factory pattern: createServiceClient() checks for env var at call time, throws if missing
 - [Phase 02-workspace-shell]: createWorkspace redirects to /{workspaceId} not / to avoid redirect loop on fresh membership
 - [Phase 02-workspace-shell]: Invite token generation delegated entirely to DB default — encode(gen_random_bytes(32), hex)
+- [Phase 02-workspace-shell]: Soft delete for projects: archived_at preserves referential integrity for Phase 3+ feature data
+- [Phase 02-workspace-shell]: Sidebar is Client Component for usePathname; workspace layout stays Server Component passing projects[] as props
+- [Phase 02-workspace-shell]: /api routes excluded from middleware auth redirect — invite accept and future API routes manage their own auth
 
 ### Pending Todos
 
@@ -88,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T10:44:40.192Z
-Stopped at: Completed 02-workspace-shell-02-01-PLAN.md
+Last session: 2026-04-07T11:27:19.131Z
+Stopped at: Completed 02-02-PLAN.md — Phase 2 workspace shell complete
 Resume file: None
