@@ -1,26 +1,36 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { NextRequest } from 'next/server'
 
-// Mock @/lib/supabase/server
+// Mock @supabase/ssr — callback route now creates its own client directly
 const mockExchangeCodeForSession = vi.fn()
 
-vi.mock('@/lib/supabase/server', () => ({
-  createClient: vi.fn(() => ({
+vi.mock('@supabase/ssr', () => ({
+  createServerClient: vi.fn(() => ({
     auth: {
       exchangeCodeForSession: mockExchangeCodeForSession,
     },
   })),
 }))
 
-// Mock next/server NextResponse
-vi.mock('next/server', () => ({
-  NextResponse: {
-    redirect: vi.fn((url: string) => ({ type: 'redirect', url })),
-  },
-}))
+// Mock next/server NextResponse — redirect returns an object with a cookies map
+vi.mock('next/server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('next/server')>()
+  return {
+    ...actual,
+    NextResponse: {
+      redirect: vi.fn((url: string) => ({
+        type: 'redirect',
+        url,
+        cookies: { set: vi.fn() },
+      })),
+    },
+  }
+})
 
 describe('auth callback route', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.resetModules()
   })
 
   it('exchanges valid code and redirects to /', async () => {
@@ -29,7 +39,7 @@ describe('auth callback route', () => {
     const { GET } = await import('@/app/(auth)/auth/callback/route')
     const { NextResponse } = await import('next/server')
 
-    const request = new Request('http://localhost:3000/auth/callback?code=valid-code')
+    const request = new NextRequest('http://localhost:3000/auth/callback?code=valid-code')
     await GET(request)
 
     expect(mockExchangeCodeForSession).toHaveBeenCalledWith('valid-code')
@@ -42,7 +52,7 @@ describe('auth callback route', () => {
     const { GET } = await import('@/app/(auth)/auth/callback/route')
     const { NextResponse } = await import('next/server')
 
-    const request = new Request('http://localhost:3000/auth/callback?code=valid-code&next=/dashboard')
+    const request = new NextRequest('http://localhost:3000/auth/callback?code=valid-code&next=/dashboard')
     await GET(request)
 
     expect(mockExchangeCodeForSession).toHaveBeenCalledWith('valid-code')
@@ -53,7 +63,7 @@ describe('auth callback route', () => {
     const { GET } = await import('@/app/(auth)/auth/callback/route')
     const { NextResponse } = await import('next/server')
 
-    const request = new Request('http://localhost:3000/auth/callback')
+    const request = new NextRequest('http://localhost:3000/auth/callback')
     await GET(request)
 
     expect(mockExchangeCodeForSession).not.toHaveBeenCalled()
@@ -66,7 +76,7 @@ describe('auth callback route', () => {
     const { GET } = await import('@/app/(auth)/auth/callback/route')
     const { NextResponse } = await import('next/server')
 
-    const request = new Request('http://localhost:3000/auth/callback?code=invalid-code')
+    const request = new NextRequest('http://localhost:3000/auth/callback?code=invalid-code')
     await GET(request)
 
     expect(mockExchangeCodeForSession).toHaveBeenCalledWith('invalid-code')
