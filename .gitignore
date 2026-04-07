@@ -1,4 +1,4 @@
 .env
 .npmrc
 .claude
-.planning
+.env.local
