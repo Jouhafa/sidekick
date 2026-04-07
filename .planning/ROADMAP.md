@@ -36,8 +36,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans (2 waves)
 
 Plans:
-- [x] 01-01-PLAN.md — Supabase CLI setup, full database migration (10 tables), RLS policies, triggers, TypeScript type generation
-- [ ] 01-02-PLAN.md — Next.js 14 scaffold, @supabase/ssr client helpers, middleware (getUser), magic link login, PKCE callback, test infrastructure
+- [ ] 01-01-PLAN.md — Supabase CLI setup, full database migration (10 tables), RLS policies, triggers, TypeScript type generation
+- [x] 01-02-PLAN.md — Next.js 14 scaffold, @supabase/ssr client helpers, middleware (getUser), magic link login, PKCE callback, test infrastructure
 
 ### Phase 2: Workspace Shell
 **Goal**: Users can create a workspace, invite their collaborator, and navigate between multiple projects

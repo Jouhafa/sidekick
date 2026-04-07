@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Roadmap created — ready to plan Phase 1
-last_updated: "2026-04-07T07:52:06.021Z"
-last_activity: 2026-04-07 -- Phase 01 execution started
+stopped_at: Completed 01-foundation-01-02-PLAN.md
+last_updated: "2026-04-07T08:38:52.341Z"
+last_activity: 2026-04-07
 progress:
   total_phases: 8
   completed_phases: 0
   total_plans: 2
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Two people can go from "hey let's do this" to a shared task in seconds — without switching apps.
-**Current focus:** Phase 01 — foundation
+**Current focus:** Phase 1 — Foundation
 
 ## Current Position
 
-Phase: 01 (foundation) — EXECUTING
-Plan: 1 of 2
-Status: Executing Phase 01
-Last activity: 2026-04-07 -- Phase 01 execution started
+Phase: 1 of 8 (Foundation)
+Plan: 1 of 2 in current phase
+Status: Ready to execute
+Last activity: 2026-04-07
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -52,6 +52,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-foundation P02 | 8 | 2 tasks | 19 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,9 @@ Recent decisions affecting current work:
 - Pre-roadmap: Vercel Cron (hourly) for reminders — zero setup, sufficient ±1hr precision for side-project reminders
 - Pre-roadmap: Denormalize workspace_id on all leaf tables — enables efficient RLS without cross-table JOINs
 - Pre-roadmap: Zustand state keyed by projectId — prevents stale data bleed when switching projects
+- [Phase 01-foundation]: Bootstrap Next.js 14 manually to preserve existing Supabase CLI package.json setup
+- [Phase 01-foundation]: Tailwind v3 (not v4) and TypeScript v5 (not v6) for Next.js 14 compatibility
+- [Phase 01-foundation]: Use getUser() not getSession() in middleware — getSession() uses stale cached token, sessions expire silently after 1 hour
 
 ### Pending Todos
 
@@ -80,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07
-Stopped at: Roadmap created — ready to plan Phase 1
+Last session: 2026-04-07T08:38:52.338Z
+Stopped at: Completed 01-foundation-01-02-PLAN.md
 Resume file: None
