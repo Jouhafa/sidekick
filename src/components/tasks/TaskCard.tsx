@@ -10,12 +10,17 @@ export interface TaskCardProps {
   workspaceId: string
   projectId: string
   profileMap: Record<string, { displayName: string }>
+  /** Optional: override "now" for deterministic testing. Defaults to `new Date()` in production. */
+  mockNow?: Date
 }
 
-export function TaskCard({ task, workspaceId, projectId, profileMap }: TaskCardProps) {
+export function TaskCard({ task, workspaceId, projectId, profileMap, mockNow }: TaskCardProps) {
   const assigneeName = task.assignee_id
     ? (profileMap[task.assignee_id]?.displayName ?? 'Unassigned')
     : 'Unassigned'
+
+  const now = mockNow ?? new Date()
+  const isOverdue = task.due_date !== null && new Date(task.due_date) < now
 
   const dueDateDisplay = task.due_date
     ? new Date(task.due_date).toLocaleDateString()
@@ -25,7 +30,12 @@ export function TaskCard({ task, workspaceId, projectId, profileMap }: TaskCardP
   const boundDeleteTask = deleteTask.bind(null, task.id, workspaceId, projectId)
 
   return (
-    <div className="bg-gray-800 rounded-xl p-3 mb-2 flex flex-col gap-2">
+    <div
+      className={
+        'bg-gray-800 rounded-xl p-3 mb-2 flex flex-col gap-2' +
+        (isOverdue ? ' border border-red-500' : '')
+      }
+    >
       {/* Title */}
       <p className="text-gray-100 text-sm font-medium">{task.title}</p>
 
@@ -36,7 +46,10 @@ export function TaskCard({ task, workspaceId, projectId, profileMap }: TaskCardP
 
       {/* Due date */}
       {dueDateDisplay && (
-        <span className="text-gray-400 text-xs" data-testid="due-date">
+        <span
+          className={isOverdue ? 'text-xs text-red-400' : 'text-xs text-gray-400'}
+          data-testid="due-date"
+        >
           Due: {dueDateDisplay}
         </span>
       )}

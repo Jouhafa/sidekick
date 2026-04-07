@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { TaskCard } from '@/components/tasks/TaskCard'
 import { AddTaskForm } from '@/components/tasks/AddTaskForm'
+import { useTaskStore } from '@/store/taskStore'
 import type { Database } from '@/types/database.types'
 
 type TaskRow = Database['public']['Tables']['tasks']['Row']
@@ -32,10 +33,11 @@ export function TaskBoard({
   profileMap,
   collaboratorId,
 }: TaskBoardProps) {
-  const [tasks, setTasks] = useState<TaskRow[]>(initialTasks)
+  const tasks = useTaskStore((state) => state.tasks[projectId] ?? [])
+  const { setTasks, addTask, updateTaskInStore, removeTask } = useTaskStore()
 
   useEffect(() => {
-    setTasks(initialTasks)
+    setTasks(projectId, initialTasks)
 
     const supabase = createBrowserClient<Database>(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -54,13 +56,11 @@ export function TaskBoard({
         },
         (payload) => {
           if (payload.eventType === 'INSERT') {
-            setTasks((prev) => [...prev, payload.new as TaskRow])
+            addTask(projectId, payload.new as TaskRow)
           } else if (payload.eventType === 'UPDATE') {
-            setTasks((prev) =>
-              prev.map((t) => (t.id === (payload.new as TaskRow).id ? (payload.new as TaskRow) : t))
-            )
+            updateTaskInStore(projectId, payload.new as TaskRow)
           } else if (payload.eventType === 'DELETE') {
-            setTasks((prev) => prev.filter((t) => t.id !== (payload.old as Partial<TaskRow>).id))
+            removeTask(projectId, (payload.old as Partial<TaskRow>).id!)
           }
         }
       )
@@ -69,7 +69,7 @@ export function TaskBoard({
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [projectId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [projectId, initialTasks]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const currentUserName = profileMap[currentUserId]?.displayName ?? 'Me'
   const collaboratorName = collaboratorId
