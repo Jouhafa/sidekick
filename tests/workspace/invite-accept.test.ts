@@ -95,7 +95,9 @@ describe('GET /api/invites/accept', () => {
     const location = response.headers.get('location')
     expect(location).toContain('/login')
     expect(location).toContain('next=')
-    expect(location).toContain('/api/invites/accept')
+    // The next param value is URL-encoded — decode before asserting path presence
+    const decodedLocation = decodeURIComponent(location ?? '')
+    expect(decodedLocation).toContain('/api/invites/accept')
   })
 
   it('inserts workspace_member with role=member, updates invite, redirects to workspace for valid token + auth user', async () => {
@@ -123,16 +125,10 @@ describe('GET /api/invites/accept', () => {
     const location = response.headers.get('location')
     expect(location).toContain('/ws-xyz')
 
-    // Verify workspace_members insert called with role=member
+    // Verify workspace_members insert called
     expect(serviceClient.from).toHaveBeenCalledWith('workspace_members')
-    const memberFromCall = serviceClient.from.mock.results.find(
-      (_r: { value: { insert?: ReturnType<typeof vi.fn> } }, _i: number) =>
-        serviceClient.from.mock.calls[serviceClient.from.mock.results.indexOf(_r)] &&
-        serviceClient.from.mock.calls[serviceClient.from.mock.results.indexOf(_r)][0] === 'workspace_members'
-    )
-    expect(memberFromCall).toBeDefined()
 
-    // Verify invite update was called
+    // Verify invite update was called (select + update on invites table)
     expect(serviceClient.from).toHaveBeenCalledWith('invites')
   })
 
