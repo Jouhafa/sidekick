@@ -82,7 +82,7 @@ export function ConvertToTaskButton({
                 </button>
                 <button
                   type="submit"
-                  className="bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+                  className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all duration-200"
                 >
                   Create task
                 </button>

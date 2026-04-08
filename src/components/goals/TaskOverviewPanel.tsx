@@ -32,7 +32,7 @@ export function TaskOverviewPanel({
     : 'Collaborator'
 
   return (
-    <section aria-label="Task overview" className="grid grid-cols-2 gap-4 mt-4">
+    <section aria-label="Task overview" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
       <div role="region" aria-label="Your tasks">
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
           You

@@ -32,7 +32,7 @@ export function NotesList({
           <input type="hidden" name="title" value="" />
           <button
             type="submit"
-            className="w-full text-left px-3 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium"
+            className="w-full text-left px-3 py-2 rounded bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-sm font-medium transition-all duration-200"
           >
             New Note
           </button>
