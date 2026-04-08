@@ -47,10 +47,10 @@
 
 ### Goals
 
-- [ ] **GOAL-01**: User can create a project goal with a name and target date
-- [ ] **GOAL-02**: Tasks can be linked to a goal
-- [ ] **GOAL-03**: Each goal shows a progress bar auto-calculated from linked task completion
-- [ ] **GOAL-04**: Goals overview shows each user's assigned tasks at a glance (your pile vs their pile)
+- [x] **GOAL-01**: User can create a project goal with a name and target date
+- [x] **GOAL-02**: Tasks can be linked to a goal
+- [x] **GOAL-03**: Each goal shows a progress bar auto-calculated from linked task completion
+- [x] **GOAL-04**: Goals overview shows each user's assigned tasks at a glance (your pile vs their pile)
 
 ### Reminders
 

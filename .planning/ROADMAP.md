@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 3: Chat** - Real-time MSN-style chat with typing indicator and message-to-task conversion
 - [x] **Phase 4: Task Board** - Cooking/Shipping/Shipped kanban with full task CRUD and real-time sync (completed 2026-04-07)
 - [x] **Phase 5: Notes** - Tiptap rich-text editor with tables, debounced auto-save, and last-write-wins sync (completed 2026-04-07)
-- [ ] **Phase 6: Goals** - Project goals with target dates, progress bars, and per-user task overview
+- [x] **Phase 6: Goals** - Project goals with target dates, progress bars, and per-user task overview (completed 2026-04-08)
 - [ ] **Phase 7: WhatsApp Reminders** - Twilio sandbox opt-in onboarding and Vercel Cron due-date alerts
 - [ ] **Phase 8: Polish** - Dark mode tokens, loading states, error boundaries, empty states, responsive layout
 
@@ -123,7 +123,7 @@ Plans:
 
 Plans:
 - [x] 06-01: Goals CRUD (title, target date), task-to-goal linking, progress bar calculation
-- [ ] 06-02: Project overview page — goals list with progress bars and per-user task assignment summary
+- [x] 06-02: Project overview page — goals list with progress bars and per-user task assignment summary
 **UI hint**: yes
 
 ### Phase 7: WhatsApp Reminders
@@ -172,6 +172,6 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | 3. Chat | 1/2 | In Progress|  |
 | 4. Task Board | 2/2 | Complete   | 2026-04-07 |
 | 5. Notes | 2/2 | Complete   | 2026-04-07 |
-| 6. Goals | 0/2 | Not started | - |
+| 6. Goals | 2/2 | Complete   | 2026-04-08 |
 | 7. WhatsApp Reminders | 0/2 | Not started | - |
 | 8. Polish | 0/2 | Not started | - |
