@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useFormState } from 'react-dom'
 import { createGoal } from '@/actions/goal'
 
 interface AddGoalFormProps {
@@ -11,7 +11,7 @@ interface AddGoalFormProps {
 type FormState = { error?: string } | null
 
 export function AddGoalForm({ projectId, workspaceId }: AddGoalFormProps) {
-  const [state, action] = useActionState(
+  const [state, action] = useFormState(
     async (_prev: FormState, formData: FormData): Promise<FormState> => {
       try {
         await createGoal(projectId, workspaceId, formData)
