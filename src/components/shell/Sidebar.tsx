@@ -61,6 +61,18 @@ export function Sidebar({
           </button>
         </form>
       </div>
+      <div className="px-2 py-2 border-t border-gray-800">
+        <Link
+          href={`/${workspaceId}/settings`}
+          className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+            pathname.startsWith(`/${workspaceId}/settings`)
+              ? 'bg-gray-700 text-white'
+              : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+          }`}
+        >
+          Settings
+        </Link>
+      </div>
     </nav>
   )
 }
