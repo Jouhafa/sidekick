@@ -19,10 +19,25 @@ export interface TaskBoardProps {
   collaboratorId: string | null
 }
 
-const COLUMNS: { status: TaskStatus; label: string }[] = [
-  { status: 'cooking', label: 'Cooking' },
-  { status: 'shipping', label: 'Shipping' },
-  { status: 'shipped', label: 'Shipped' },
+const COLUMNS: { status: TaskStatus; label: string; headerClass: string; emptyText: string }[] = [
+  {
+    status: 'cooking',
+    label: 'Cooking',
+    headerClass: 'text-amber-400',
+    emptyText: 'nothing cooking yet',
+  },
+  {
+    status: 'shipping',
+    label: 'Shipping',
+    headerClass: 'text-violet-400',
+    emptyText: 'nothing shipping yet',
+  },
+  {
+    status: 'shipped',
+    label: 'Shipped',
+    headerClass: 'text-green-400',
+    emptyText: 'nothing shipped yet',
+  },
 ]
 
 export function TaskBoard({
@@ -78,30 +93,34 @@ export function TaskBoard({
 
   return (
     <div className="flex gap-4 h-full overflow-x-auto">
-      {COLUMNS.map(({ status, label }) => {
+      {COLUMNS.map(({ status, label, headerClass, emptyText }) => {
         const columnTasks = tasks.filter((t) => t.status === status)
 
         return (
           <div
             key={status}
-            className="flex-1 min-w-[240px] bg-gray-900 rounded-xl p-3 flex flex-col"
+            className="flex-1 min-w-[240px] bg-gray-900 rounded-xl p-3 flex flex-col border border-gray-800/60"
           >
             {/* Column header */}
-            <h3 className="text-gray-300 text-sm font-semibold mb-3 uppercase tracking-wider">
+            <h3 className={`text-sm font-semibold mb-3 uppercase tracking-wider ${headerClass}`}>
               {label}
             </h3>
 
             {/* Task cards */}
             <div className="flex-1 overflow-y-auto">
-              {columnTasks.map((task) => (
-                <TaskCard
-                  key={task.id}
-                  task={task}
-                  workspaceId={workspaceId}
-                  projectId={projectId}
-                  profileMap={profileMap}
-                />
-              ))}
+              {columnTasks.length === 0 ? (
+                <p className="text-sm text-gray-600 text-center py-8 italic">{emptyText}</p>
+              ) : (
+                columnTasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    workspaceId={workspaceId}
+                    projectId={projectId}
+                    profileMap={profileMap}
+                  />
+                ))
+              )}
             </div>
 
             {/* Add task form at bottom of column */}

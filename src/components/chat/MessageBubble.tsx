@@ -17,13 +17,13 @@ export function MessageBubble({ message, isOwn, displayName, projectId, workspac
     <div className={`flex ${isOwn ? 'justify-end' : 'justify-start'} mb-2`}>
       <div className="group relative">
         {!isOwn && (
-          <p className="text-xs text-gray-400 mb-1 ml-1">{displayName}</p>
+          <p className="text-xs text-amber-400 font-semibold mb-1 ml-1">{displayName}</p>
         )}
         <div
           className={`
             max-w-xs lg:max-w-md px-4 py-2 rounded-2xl text-sm
             ${isOwn
-              ? 'bg-violet-600 text-white rounded-br-sm'
+              ? 'bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white rounded-br-sm'
               : 'bg-amber-500 text-gray-900 rounded-bl-sm'}
           `}
         >

@@ -35,10 +35,7 @@ export function GoalsSection({
 
       {goals.length === 0 ? (
         <div className="mb-2">
-          <p className="text-sm text-gray-500">No goals yet</p>
-          <p className="text-sm text-gray-500">
-            Add a goal to start tracking your progress
-          </p>
+          <p className="text-sm text-gray-500 text-center py-8">no goals yet. go build something 🚀</p>
         </div>
       ) : (
         <div>

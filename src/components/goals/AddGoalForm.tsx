@@ -49,7 +49,7 @@ export function AddGoalForm({ projectId, workspaceId }: AddGoalFormProps) {
       {/* Submit */}
       <button
         type="submit"
-        className="bg-violet-600 hover:bg-violet-700 text-white text-xs font-medium px-3 py-1.5 rounded transition-colors"
+        className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs font-medium px-3 py-1.5 rounded transition-all duration-200 focus:ring-2 focus:ring-violet-500 focus:outline-none"
       >
         Add goal
       </button>

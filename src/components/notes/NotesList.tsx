@@ -42,7 +42,7 @@ export function NotesList({
       {/* Notes list */}
       <div className="flex-1 overflow-y-auto">
         {notes.length === 0 ? (
-          <p className="p-3 text-gray-400 text-sm">No notes yet</p>
+          <p className="text-sm text-gray-500 text-center py-8">no notes. your thoughts live in your head rent-free</p>
         ) : (
           <ul>
             {notes.map((note) => (

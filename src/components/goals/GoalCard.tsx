@@ -83,8 +83,8 @@ export function GoalCard({
   return (
     <div
       className={
-        'bg-gray-800 rounded-xl p-3 mb-2 flex flex-col gap-2' +
-        (isComplete ? ' border border-green-700 bg-green-900/20' : '')
+        'bg-gray-800 rounded-xl p-3 mb-2 flex flex-col gap-2 hover:scale-[1.01] transition-all duration-200' +
+        (isComplete ? ' border border-green-700 bg-green-900/20' : ' border border-gray-800/60')
       }
     >
       {/* Title */}
