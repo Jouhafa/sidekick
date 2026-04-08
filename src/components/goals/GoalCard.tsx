@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition, useRef } from 'react'
+import { useState, useTransition } from 'react'
 import { GoalProgressBar } from './GoalProgressBar'
 import { deleteGoal, linkTask, unlinkTask } from '@/actions/goal'
 import type { Database } from '@/types/database.types'
