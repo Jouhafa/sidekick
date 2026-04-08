@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { DEV_BYPASS } from '@/lib/dev-auth'
 
 export async function createGoal(
   projectId: string,
@@ -13,6 +14,7 @@ export async function createGoal(
   const targetDate = formData.get('target_date') as string | null
 
   if (!title?.trim()) throw new Error('Title is required')
+  if (DEV_BYPASS) return
 
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -38,6 +40,7 @@ export async function deleteGoal(
   workspaceId: string,
   projectId: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
@@ -54,6 +57,7 @@ export async function linkTask(
   workspaceId: string,
   projectId: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
@@ -77,6 +81,7 @@ export async function unlinkTask(
   workspaceId: string,
   projectId: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')

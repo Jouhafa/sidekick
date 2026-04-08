@@ -3,8 +3,12 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { DEV_BYPASS, DEV_PROJECT_ID } from '@/lib/dev-auth'
 
 export async function createProject(workspaceId: string, formData: FormData) {
+  if (DEV_BYPASS) {
+    redirect(`/${workspaceId}/${DEV_PROJECT_ID}`)
+  }
   const name = formData.get('name') as string
   if (!name?.trim()) throw new Error('Project name is required')
 

@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { DEV_BYPASS } from '@/lib/dev-auth'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import type { Json } from '@/types/database.types'
@@ -10,6 +11,7 @@ export async function createNote(
   workspaceId: string,
   formData: FormData
 ) {
+  if (DEV_BYPASS) return null
   const titleRaw = formData.get('title') as string | null
   const title = titleRaw?.trim() || 'New Note'
 
@@ -44,6 +46,7 @@ export async function updateNote(
   content: Json,
   localUpdatedAt: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const {
     data: { user },
@@ -79,6 +82,7 @@ export async function deleteNote(
   workspaceId: string,
   projectId: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const {
     data: { user },

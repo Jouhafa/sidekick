@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import type { Database } from '@/types/database.types'
+import { DEV_BYPASS } from '@/lib/dev-auth'
 
 type TaskUpdate = Database['public']['Tables']['tasks']['Update']
 
@@ -12,6 +13,7 @@ export async function createTask(
   workspaceId: string,
   formData: FormData
 ) {
+  if (DEV_BYPASS) return
   const title = formData.get('title') as string
   const description = formData.get('description') as string | null
   const sourceMessageId = formData.get('sourceMessageId') as string | null
@@ -53,6 +55,7 @@ export async function updateTask(
   projectId: string,
   formData: FormData
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
@@ -85,6 +88,7 @@ export async function deleteTask(
   workspaceId: string,
   projectId: string
 ) {
+  if (DEV_BYPASS) return
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
