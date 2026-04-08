@@ -139,7 +139,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 07-01: Profile settings page with WhatsApp number field and Twilio sandbox opt-in onboarding UI (is_whatsapp_connected gating)
+- [x] 07-01: Profile settings page with WhatsApp number field and Twilio sandbox opt-in onboarding UI (is_whatsapp_connected gating)
 - [ ] 07-02: /api/reminders/send route handler (Twilio integration, CRON_SECRET auth, reminder_sent flag), Vercel Cron hourly schedule in vercel.json
 
 ### Phase 8: Polish
@@ -173,5 +173,5 @@ Note: Phase 5 (Notes) is independent of Phase 3/4 once Phase 2 is complete and c
 | 4. Task Board | 2/2 | Complete   | 2026-04-07 |
 | 5. Notes | 2/2 | Complete   | 2026-04-07 |
 | 6. Goals | 2/2 | Complete   | 2026-04-08 |
-| 7. WhatsApp Reminders | 0/2 | Not started | - |
+| 7. WhatsApp Reminders | 1/2 | In Progress|  |
 | 8. Polish | 0/2 | Not started | - |

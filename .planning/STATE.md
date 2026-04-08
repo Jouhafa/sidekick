@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-04-08T04:33:16.454Z"
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-04-08T05:05:09.922Z"
 last_activity: 2026-04-08
 progress:
   total_phases: 8
   completed_phases: 6
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 14
+  completed_plans: 13
   percent: 0
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Two people can go from "hey let's do this" to a shared task in seconds — without switching apps.
-**Current focus:** Phase 06 — Goals
+**Current focus:** Phase 07 — WhatsApp Reminders
 
 ## Current Position
 
-Phase: 7
-Plan: Not started
+Phase: 07 (WhatsApp Reminders) — EXECUTING
+Plan: 2 of 2
 Status: Ready to execute
 Last activity: 2026-04-08
 
@@ -61,6 +61,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 04 P02 | 480 | 2 tasks | 7 files |
 | Phase 05-notes P02 | 9 | 2 tasks | 5 files |
 | Phase 06-goals P06-02 | 3 | 4 tasks | 3 files |
+| Phase 07 P01 | 18 | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,9 @@ Recent decisions affecting current work:
 - [Phase 04]: Zustand store uses Record<string, TaskRow[]> keyed by projectId for complete isolation when switching projects
 - [Phase 05-notes]: useEffect dependency [note.id] only for Realtime resubscription; focus guard !editor?.isFocused prevents cursor jump; lastEdited updated on both remote payload and local save for accurate attribution
 - [Phase 06-goals]: Fetch goal_tasks conditionally only when goals.length > 0 to avoid Supabase .in([]) empty array query
+- [Phase 07]: markWhatsAppConnected uses .bind() to pass args before form action — avoids hidden inputs for boolean connected param
+- [Phase 07]: Disconnect action clears whatsapp_number to null alongside resetting is_whatsapp_connected flag
+- [Phase 07]: WhatsAppCard split from settings/page.tsx — Server Component fetches data, Client Component handles form interactivity
 
 ### Pending Todos
 
@@ -109,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-08T04:10:26.332Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-04-08T05:05:09.919Z
+Stopped at: Completed 07-01-PLAN.md
 Resume file: None

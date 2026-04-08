@@ -54,8 +54,8 @@
 
 ### Reminders
 
-- [ ] **REMIND-01**: User can connect their WhatsApp number via an in-app onboarding screen
-- [ ] **REMIND-02**: Onboarding screen shows the Twilio sandbox opt-in instructions (user must message the sandbox number first)
+- [x] **REMIND-01**: User can connect their WhatsApp number via an in-app onboarding screen
+- [x] **REMIND-02**: Onboarding screen shows the Twilio sandbox opt-in instructions (user must message the sandbox number first)
 - [ ] **REMIND-03**: A WhatsApp reminder is sent the morning a task is due (Vercel Cron + Twilio)
 - [ ] **REMIND-04**: Reminder is sent to the task's assignee only
 
