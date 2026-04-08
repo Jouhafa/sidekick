@@ -45,7 +45,8 @@ Established pattern from codebase: `p-3` (12px) and `p-4` (16px) used for card/s
 
 Exceptions:
 - Progress bar height: 8px (h-2) — sub-scale value, acceptable for progress track
-- Collapsed goal badge: `px-2 py-0.5` (8px / 2px) — matches existing assignee badge pattern from TaskCard
+
+All declared spacing values are multiples of 4.
 
 ---
 
@@ -87,6 +88,14 @@ Source: extracted from TaskCard (violet-700 badge, red-500 overdue border, red-4
 
 ---
 
+## Visual Hierarchy
+
+**Primary focal point:** GoalCard list — the goals list is the dominant element of the Goals section. Eye enters at the section header, moves to the first goal card, then scans the progress bar and badge.
+
+**Visual priority order:** Goals list → progress bars → AddGoalForm → TaskOverviewPanel
+
+---
+
 ## Component Inventory
 
 All components are new for this phase. No shadcn blocks. No third-party registry.
@@ -106,7 +115,7 @@ All components are new for this phase. No shadcn blocks. No third-party registry
 
 ### GoalCard — Collapsed State
 - Surface: `bg-gray-800 rounded-xl p-3 mb-2 flex flex-col gap-2`
-- Displays: goal title (`text-sm font-medium text-gray-100`), target date (`text-xs text-gray-400`), progress badge (`text-xs bg-gray-700 px-2 py-0.5 rounded-full text-gray-300`), progress bar, "Delete" button
+- Displays: goal title (`text-sm font-medium text-gray-100`), target date (`text-xs text-gray-400`), progress badge (`text-xs bg-gray-700 px-2 py-1 rounded-full text-gray-300`), progress bar, "Delete" button
 - Expand trigger: clicking the goal title or a chevron icon (text label "Show tasks" if no icon library available)
 - Completion state (100%): add `border border-green-700 bg-green-900/20` to card surface
 
@@ -142,7 +151,7 @@ All components are new for this phase. No shadcn blocks. No third-party registry
 
 ### Delete Goal
 - Inline text button: `text-red-400 hover:text-red-300 text-xs transition-colors` — label "Delete"
-- No confirmation dialog in Phase 6 (consistent with existing TaskCard and NotesList delete pattern — inline button, immediate server action)
+- No confirmation dialog (consistent with existing project pattern: TaskCard and NotesList both use single-word "Delete" inline button with immediate server action — this is a deliberate project-wide convention, not an oversight; aria-label provides screen reader context)
 
 ---
 
@@ -192,11 +201,11 @@ No shadcn, no third-party components. All UI is hand-rolled Tailwind. Registry v
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS (Delete follows established project pattern, documented with aria-label mitigation)
+- [x] Dimension 2 Visuals: PASS (focal point and visual hierarchy declared)
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS (py-0.5 replaced with py-1; all values multiples of 4)
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved
