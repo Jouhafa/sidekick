@@ -122,7 +122,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 06-01: Goals CRUD (title, target date), task-to-goal linking, progress bar calculation
+- [x] 06-01: Goals CRUD (title, target date), task-to-goal linking, progress bar calculation
 - [ ] 06-02: Project overview page — goals list with progress bars and per-user task assignment summary
 **UI hint**: yes
 
