@@ -42,8 +42,8 @@ describe('MessageBubble', () => {
     const outerDiv = container.firstChild as HTMLElement
     expect(outerDiv.className).toContain('justify-end')
 
-    // The bubble div has bg-violet-600
-    const bubble = container.querySelector('[class*="bg-violet-600"]')
+    // The bubble div uses gradient from-violet-600 to-fuchsia-600
+    const bubble = container.querySelector('[class*="from-violet-600"]')
     expect(bubble).toBeTruthy()
   })
 

@@ -76,7 +76,7 @@ describe('NotesList', () => {
       />
     )
 
-    expect(screen.getByText('No notes yet')).toBeInTheDocument()
+    expect(screen.getByText('no notes. your thoughts live in your head rent-free')).toBeInTheDocument()
   })
 
   it('"New Note" button is present', () => {
