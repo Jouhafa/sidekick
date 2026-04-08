@@ -351,6 +351,49 @@ export type Database = {
           }
         ]
       }
+      goal_tasks: {
+        Row: {
+          goal_id: string
+          task_id: string
+          workspace_id: string
+          created_at: string
+        }
+        Insert: {
+          goal_id: string
+          task_id: string
+          workspace_id: string
+          created_at?: string
+        }
+        Update: {
+          goal_id?: string
+          task_id?: string
+          workspace_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goal_tasks_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goal_tasks_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: true
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goal_tasks_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       invites: {
         Row: {
           id: string
