@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useTransition, useRef } from 'react'
 import { GoalProgressBar } from './GoalProgressBar'
 import { deleteGoal, linkTask, unlinkTask } from '@/actions/goal'
 import type { Database } from '@/types/database.types'
@@ -30,6 +30,7 @@ export function GoalCard({
 }: GoalCardProps) {
   const [expanded, setExpanded] = useState(false)
   const [isPending, startTransition] = useTransition()
+  const [linkError, setLinkError] = useState<string | null>(null)
 
   // Compute linked tasks for THIS goal
   const linkedTaskIds = new Set(
@@ -65,11 +66,16 @@ export function GoalCard({
   const boundDeleteGoal = deleteGoal.bind(null, goal.id, workspaceId, projectId)
 
   function handleCheckboxChange(task: TaskRow, checked: boolean) {
+    setLinkError(null)
     startTransition(async () => {
-      if (checked) {
-        await linkTask(goal.id, task.id, workspaceId, projectId)
-      } else {
-        await unlinkTask(goal.id, task.id, workspaceId, projectId)
+      try {
+        if (checked) {
+          await linkTask(goal.id, task.id, workspaceId, projectId)
+        } else {
+          await unlinkTask(goal.id, task.id, workspaceId, projectId)
+        }
+      } catch {
+        setLinkError('Could not update task link — please try again')
       }
     })
   }
@@ -125,6 +131,9 @@ export function GoalCard({
           {tasks.length === 0 && (
             <p className="text-xs text-gray-500">No tasks in this project yet</p>
           )}
+          {linkError && (
+            <p className="text-xs text-red-400 mb-1">{linkError}</p>
+          )}
           {orderedTasks.map((task) => {
             const isLinkedHere = linkedTaskIds.has(task.id)
             const isElsewhere = tasksLinkedElsewhere.has(task.id)
@@ -152,7 +161,7 @@ export function GoalCard({
                   className="accent-violet-500"
                 />
                 <span className="text-sm text-gray-200 flex-1">{task.title}</span>
-                <span className="text-xs bg-violet-700 text-white px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-gray-600 text-gray-300 px-2 py-1 rounded-full">
                   {assigneeName}
                 </span>
               </label>
