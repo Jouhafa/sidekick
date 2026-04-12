@@ -27,9 +27,9 @@ export function NotesSection({
   )
 
   return (
-    <div className="mt-4">
-      <h2 className="text-white font-semibold text-sm mb-2">Notes</h2>
-      <div className="flex gap-4 h-96">
+    <div className="flex flex-col h-full">
+      <h2 className="text-white font-semibold text-sm mb-2 shrink-0">Notes</h2>
+      <div className="flex gap-4 flex-1 min-h-0">
         <NotesList
           notes={initialNotes}
           projectId={projectId}

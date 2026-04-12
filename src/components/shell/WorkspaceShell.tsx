@@ -4,20 +4,25 @@ import { useState } from 'react'
 import { Sidebar } from '@/components/shell/Sidebar'
 
 type Project = { id: string; name: string }
+type Member = { userId: string; displayName: string }
 
 export function WorkspaceShell({
   workspaceId,
+  workspaceName,
   projects,
+  members,
   children,
 }: {
   workspaceId: string
+  workspaceName: string
   projects: Project[]
+  members: Member[]
   children: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="flex h-screen bg-gray-950">
+    <div className="flex h-screen bg-gray-950 overflow-hidden">
       {/* Mobile backdrop */}
       {open && (
         <div
@@ -28,12 +33,14 @@ export function WorkspaceShell({
 
       <Sidebar
         workspaceId={workspaceId}
+        workspaceName={workspaceName}
         projects={projects}
+        members={members}
         open={open}
         onClose={() => setOpen(false)}
       />
 
-      <div className="flex flex-col flex-1 overflow-auto min-w-0">
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         {/* Mobile top bar with hamburger */}
         <div className="md:hidden flex items-center gap-3 px-4 border-b border-gray-800 bg-gray-950 shrink-0 h-14">
           <button
@@ -45,10 +52,10 @@ export function WorkspaceShell({
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <span className="text-sm font-semibold text-white">Sidekick</span>
+          <span className="text-sm font-semibold text-white truncate">{workspaceName}</span>
         </div>
 
-        <main className="flex-1 overflow-auto">
+        <main className="flex-1 min-h-0 overflow-hidden flex flex-col">
           {children}
         </main>
       </div>

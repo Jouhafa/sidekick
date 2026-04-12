@@ -13,13 +13,15 @@ export default async function SettingsPage({
   // Dev mode: render with defaults
   if (DEV_BYPASS) {
     return (
-      <div className="max-w-2xl mx-auto p-6 space-y-6">
-        <h1 className="text-xl font-bold text-white">Settings</h1>
-        <WhatsAppCard
-          workspaceId={workspaceId}
-          whatsappNumber={null}
-          isConnected={false}
-        />
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-2xl mx-auto p-6 space-y-6">
+          <h1 className="text-xl font-bold text-white">Settings</h1>
+          <WhatsAppCard
+            workspaceId={workspaceId}
+            whatsappNumber={null}
+            isConnected={false}
+          />
+        </div>
       </div>
     )
   }
@@ -37,13 +39,15 @@ export default async function SettingsPage({
     .single()
 
   return (
-    <div className="max-w-2xl mx-auto p-6 space-y-6">
-      <h1 className="text-xl font-bold text-white">Settings</h1>
-      <WhatsAppCard
-        workspaceId={workspaceId}
-        whatsappNumber={profile?.whatsapp_number ?? null}
-        isConnected={profile?.is_whatsapp_connected ?? false}
-      />
+    <div className="h-full overflow-y-auto">
+      <div className="max-w-2xl mx-auto p-6 space-y-6">
+        <h1 className="text-xl font-bold text-white">Settings</h1>
+        <WhatsAppCard
+          workspaceId={workspaceId}
+          whatsappNumber={profile?.whatsapp_number ?? null}
+          isConnected={profile?.is_whatsapp_connected ?? false}
+        />
+      </div>
     </div>
   )
 }

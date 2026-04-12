@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { DEV_BYPASS } from '@/lib/dev-auth'
 
 export default async function ProjectLayout({
   children,
@@ -8,7 +9,11 @@ export default async function ProjectLayout({
   children: React.ReactNode
   params: { workspaceId: string; projectId: string }
 }) {
-  const { workspaceId, projectId } = params // synchronous in Next.js 14
+  if (DEV_BYPASS) {
+    return <>{children}</>
+  }
+
+  const { workspaceId, projectId } = params
 
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()

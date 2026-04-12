@@ -41,6 +41,7 @@ export function NoteEditor({
   )
 
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit,
       Table.configure({ resizable: true }),

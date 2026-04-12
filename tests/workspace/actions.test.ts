@@ -18,54 +18,31 @@ const mockRevalidatePath = vi.mocked(revalidatePath)
 // Chainable Supabase mock builder
 function buildSupabaseMock({
   user = { id: 'user-123', email: 'test@example.com' } as { id: string; email: string } | null,
-  workspace = { id: 'workspace-abc' } as { id: string } | null,
-  workspaceError = null as Error | null,
-  memberError = null as Error | null,
+  rpcWorkspaceId = 'workspace-abc' as string | null,
+  rpcError = null as Error | null,
   invite = { token: 'abc123hex' } as { token: string } | null,
   inviteError = null as Error | null,
 } = {}) {
-  const insertWorkspaceChain = {
-    select: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: workspace, error: workspaceError }),
-  }
-  const insertMemberChain = {
-    data: null,
-    error: memberError,
-  }
   const insertInviteChain = {
     select: vi.fn().mockReturnThis(),
     single: vi.fn().mockResolvedValue({ data: invite, error: inviteError }),
   }
 
-  const insertMock = vi.fn().mockImplementation((data: Record<string, unknown>) => {
-    // Determine which table we're inserting into by checking the data shape
-    if ('role' in data && data.role === 'owner') {
-      return Promise.resolve(insertMemberChain)
-    }
-    if ('invited_email' in data) {
-      return insertInviteChain
-    }
-    return insertWorkspaceChain
-  })
-
   const fromMock = vi.fn().mockImplementation((table: string) => {
-    if (table === 'workspaces') {
-      return { insert: vi.fn().mockReturnValue(insertWorkspaceChain) }
-    }
-    if (table === 'workspace_members') {
-      return { insert: vi.fn().mockResolvedValue(insertMemberChain) }
-    }
     if (table === 'invites') {
       return { insert: vi.fn().mockReturnValue(insertInviteChain) }
     }
-    return { insert: insertMock }
+    return {}
   })
+
+  const rpcMock = vi.fn().mockResolvedValue({ data: rpcWorkspaceId, error: rpcError })
 
   return {
     auth: {
       getUser: vi.fn().mockResolvedValue({ data: { user } }),
     },
     from: fromMock,
+    rpc: rpcMock,
   }
 }
 
@@ -75,10 +52,10 @@ describe('createWorkspace', () => {
     vi.resetModules()
   })
 
-  it('inserts workspace and owner membership, redirects to /workspaceId when authenticated', async () => {
+  it('calls RPC to create workspace and redirects to /workspaceId when authenticated', async () => {
     const mockClient = buildSupabaseMock({
       user: { id: 'user-123', email: 'test@example.com' },
-      workspace: { id: 'workspace-abc' },
+      rpcWorkspaceId: 'workspace-abc',
     })
     mockCreateClient.mockReturnValue(mockClient as any)
 
@@ -92,11 +69,8 @@ describe('createWorkspace', () => {
 
     await expect(createWorkspace(formData)).rejects.toThrow('REDIRECT:/workspace-abc')
 
-    // Verify workspace was inserted
-    expect(mockClient.from).toHaveBeenCalledWith('workspaces')
-
-    // Verify workspace_members was inserted with owner role
-    expect(mockClient.from).toHaveBeenCalledWith('workspace_members')
+    // Verify RPC was called with workspace name
+    expect(mockClient.rpc).toHaveBeenCalledWith('create_workspace_for_user', { workspace_name: 'Test WS' })
 
     // Verify redirect to workspace (not '/')
     expect(mockRedirect).toHaveBeenCalledWith('/workspace-abc')

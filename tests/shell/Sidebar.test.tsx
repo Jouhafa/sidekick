@@ -15,6 +15,10 @@ vi.mock('@/actions/project', () => ({
   createProject: vi.fn(),
 }))
 
+vi.mock('@/actions/workspace', () => ({
+  createInvite: vi.fn(),
+}))
+
 import { usePathname } from 'next/navigation'
 import { Sidebar } from '@/components/shell/Sidebar'
 
@@ -25,6 +29,17 @@ const sampleProjects = [
   { id: 'proj-2', name: 'Project Beta' },
 ]
 
+const sampleMembers = [
+  { userId: 'user-1', displayName: 'Alice' },
+]
+
+const defaultProps = {
+  workspaceId: 'ws-1',
+  workspaceName: 'My Workspace',
+  projects: sampleProjects,
+  members: sampleMembers,
+}
+
 beforeEach(() => {
   vi.clearAllMocks()
 })
@@ -33,7 +48,7 @@ describe('Sidebar', () => {
   it('renders list of projects as links to /[workspaceId]/[projectId]', () => {
     mockUsePathname.mockReturnValue('/ws-1/proj-1')
 
-    render(<Sidebar workspaceId="ws-1" projects={sampleProjects} />)
+    render(<Sidebar {...defaultProps} />)
 
     expect(screen.getByRole('link', { name: 'Project Alpha' })).toHaveAttribute('href', '/ws-1/proj-1')
     expect(screen.getByRole('link', { name: 'Project Beta' })).toHaveAttribute('href', '/ws-1/proj-2')
@@ -42,7 +57,7 @@ describe('Sidebar', () => {
   it('highlights the active project link with bg-gray-700 and text-white', () => {
     mockUsePathname.mockReturnValue('/ws-1/proj-1')
 
-    render(<Sidebar workspaceId="ws-1" projects={sampleProjects} />)
+    render(<Sidebar {...defaultProps} />)
 
     const activeLink = screen.getByRole('link', { name: 'Project Alpha' })
     expect(activeLink.className).toContain('bg-gray-700')
@@ -52,7 +67,7 @@ describe('Sidebar', () => {
   it('does NOT highlight inactive project links with bg-gray-700', () => {
     mockUsePathname.mockReturnValue('/ws-1/proj-2')
 
-    render(<Sidebar workspaceId="ws-1" projects={sampleProjects} />)
+    render(<Sidebar {...defaultProps} />)
 
     const inactiveLink = screen.getByRole('link', { name: 'Project Alpha' })
     expect(inactiveLink.className).not.toContain('bg-gray-700')
@@ -62,9 +77,17 @@ describe('Sidebar', () => {
   it('renders a form for adding a new project', () => {
     mockUsePathname.mockReturnValue('/ws-1/proj-1')
 
-    render(<Sidebar workspaceId="ws-1" projects={sampleProjects} />)
+    render(<Sidebar {...defaultProps} />)
 
     expect(screen.getByRole('textbox')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /add project/i })).toBeInTheDocument()
+  })
+
+  it('renders the workspace name', () => {
+    mockUsePathname.mockReturnValue('/ws-1/proj-1')
+
+    render(<Sidebar {...defaultProps} />)
+
+    expect(screen.getByText('My Workspace')).toBeInTheDocument()
   })
 })

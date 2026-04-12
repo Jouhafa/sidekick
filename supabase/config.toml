@@ -101,7 +101,7 @@ double_confirm_changes = true
 enable_confirmations = false
 # If enabled, users will need to reauthenticate or have logged in recently to make changes to their
 # email address.
-secure_email_change_enabled = true
+# secure_email_change_enabled = true
 # Controls the minimum amount of time that must pass before sending another signup confirmation or
 # password reset email.
 max_frequency = "1s"
@@ -151,8 +151,8 @@ otp_length = 6
 template = "Your code is {{ .Code }}"
 max_frequency = "5s"
 
-[auth.third_party]
-enabled = false
+# [auth.third_party]
+# enabled = false
 
 [edge_runtime]
 enabled = true

@@ -4,8 +4,10 @@ import { createClient } from '@/lib/supabase/server'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { DEV_BYPASS, DEV_WORKSPACE_ID } from '@/lib/dev-auth'
 
 export async function createWorkspace(formData: FormData) {
+  if (DEV_BYPASS) redirect(`/${DEV_WORKSPACE_ID}`)
   const name = formData.get('name') as string
   if (!name?.trim()) throw new Error('Workspace name is required')
 
@@ -13,22 +15,14 @@ export async function createWorkspace(formData: FormData) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const { data: workspace, error: wsError } = await supabase
-    .from('workspaces')
-    .insert({ name: name.trim() })
-    .select('id')
-    .single()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: workspaceId, error } = await (supabase as any)
+    .rpc('create_workspace_for_user', { workspace_name: name.trim() })
 
-  if (wsError || !workspace) throw new Error('Failed to create workspace')
-
-  const { error: memberError } = await supabase
-    .from('workspace_members')
-    .insert({ workspace_id: workspace.id, user_id: user.id, role: 'owner' })
-
-  if (memberError) throw new Error('Failed to create workspace membership')
+  if (error || !workspaceId) throw new Error(`Failed to create workspace: ${error?.message ?? 'no data returned'}`)
 
   revalidatePath('/')
-  redirect(`/${workspace.id}`)
+  redirect(`/${workspaceId}`)
   // redirect() throws internally — unreachable code below
 }
 

@@ -1,10 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { ChatWindow } from '@/components/chat/ChatWindow'
-import { TaskBoard } from '@/components/tasks/TaskBoard'
-import { NotesSection } from '@/components/notes/NotesSection'
-import { GoalsSection } from '@/components/goals/GoalsSection'
-import { TaskOverviewPanel } from '@/components/goals/TaskOverviewPanel'
+import { ProjectTabs } from '@/components/project/ProjectTabs'
 import {
   DEV_BYPASS,
   DEV_USER,
@@ -34,8 +30,6 @@ export default async function ProjectPage({
       [DEV_USER.id]: { displayName: 'Dev User' },
       [DEV_COLLABORATOR_ID]: { displayName: 'Collaborator' },
     }
-    goals = []
-    goalTasks = []
   } else {
     const supabase = createClient()
     const {
@@ -45,12 +39,14 @@ export default async function ProjectPage({
 
     currentUserId = user.id
 
+    // Limit to last 50 messages for performance
     const { data: msgData } = await supabase
       .from('messages')
       .select('*')
       .eq('project_id', projectId)
-      .order('created_at', { ascending: true })
-    messages = msgData ?? []
+      .order('created_at', { ascending: false })
+      .limit(50)
+    messages = (msgData ?? []).reverse()
 
     const { data: members } = await supabase
       .from('workspace_members')
@@ -101,46 +97,17 @@ export default async function ProjectPage({
   }
 
   return (
-    <div className="flex flex-col gap-4 h-full p-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
-        <ChatWindow
-          projectId={projectId}
-          workspaceId={workspaceId}
-          currentUserId={currentUserId}
-          initialMessages={messages}
-          profileMap={profileMap}
-        />
-        <TaskBoard
-          projectId={projectId}
-          workspaceId={workspaceId}
-          currentUserId={currentUserId}
-          initialTasks={tasks}
-          profileMap={profileMap}
-          collaboratorId={collaboratorId}
-        />
-      </div>
-      <NotesSection
-        initialNotes={notes}
-        projectId={projectId}
-        workspaceId={workspaceId}
-        profileMap={profileMap}
-        currentUserId={currentUserId}
-      />
-      <GoalsSection
-        goals={goals}
-        goalTasks={goalTasks}
-        tasks={tasks}
-        projectId={projectId}
-        workspaceId={workspaceId}
-        profileMap={profileMap}
-        currentUserId={currentUserId}
-      />
-      <TaskOverviewPanel
-        currentUserId={currentUserId}
-        collaboratorId={collaboratorId}
-        tasks={tasks}
-        profileMap={profileMap}
-      />
-    </div>
+    <ProjectTabs
+      projectId={projectId}
+      workspaceId={workspaceId}
+      currentUserId={currentUserId}
+      collaboratorId={collaboratorId}
+      profileMap={profileMap}
+      messages={messages}
+      tasks={tasks}
+      notes={notes}
+      goals={goals}
+      goalTasks={goalTasks}
+    />
   )
 }
