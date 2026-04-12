@@ -38,6 +38,8 @@ describe('TaskCard', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId="user-2"
       />
     )
     expect(screen.getByText('Fix login bug')).toBeInTheDocument()
@@ -50,6 +52,8 @@ describe('TaskCard', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId="user-2"
       />
     )
     expect(screen.getByText('Alice')).toBeInTheDocument()
@@ -63,6 +67,8 @@ describe('TaskCard', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId="user-2"
       />
     )
     expect(screen.getByText('Unassigned')).toBeInTheDocument()
@@ -75,6 +81,8 @@ describe('TaskCard', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId="user-2"
       />
     )
     // Due date should be rendered (as locale string)
@@ -88,6 +96,8 @@ describe('TaskCard', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId="user-2"
       />
     )
     expect(document.querySelector('[data-testid="due-date"]')).toBeNull()

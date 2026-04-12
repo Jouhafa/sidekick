@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { TaskBoard } from '@/components/tasks/TaskBoard'
 import { NotesSection } from '@/components/notes/NotesSection'
@@ -49,6 +49,30 @@ export function ProjectTabs({
   goalTasks,
 }: ProjectTabsProps) {
   const [activeTab, setActiveTab] = useState<TabId>('chat')
+  const [unread, setUnread] = useState(0)
+
+  // Called by ChatWindow when a message arrives from another user
+  const handleNewMessage = useCallback(() => {
+    if (activeTab !== 'chat') {
+      setUnread((n) => n + 1)
+    }
+  }, [activeTab])
+
+  // Reset unread when switching to chat
+  function handleTabClick(tab: TabId) {
+    setActiveTab(tab)
+    if (tab === 'chat') setUnread(0)
+  }
+
+  // Update browser tab title when there are unread messages
+  useEffect(() => {
+    if (unread > 0) {
+      document.title = `(${unread}) New message${unread > 1 ? 's' : ''} · Sidekick`
+    } else {
+      document.title = 'Sidekick'
+    }
+    return () => { document.title = 'Sidekick' }
+  }, [unread])
 
   return (
     <div className="flex flex-col h-full">
@@ -57,14 +81,19 @@ export function ProjectTabs({
         {TABS.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${
+            onClick={() => handleTabClick(tab.id)}
+            className={`relative px-5 py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${
               activeTab === tab.id
                 ? 'text-violet-400 border-violet-500'
                 : 'text-gray-400 hover:text-gray-200 border-transparent'
             }`}
           >
             {tab.label}
+            {tab.id === 'chat' && unread > 0 && (
+              <span className="absolute top-2 right-1.5 flex items-center justify-center min-w-[16px] h-4 px-1 bg-red-500 text-white text-[10px] font-bold rounded-full leading-none">
+                {unread > 9 ? '9+' : unread}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -78,6 +107,7 @@ export function ProjectTabs({
             currentUserId={currentUserId}
             initialMessages={messages}
             profileMap={profileMap}
+            onNewMessage={handleNewMessage}
           />
         )}
 

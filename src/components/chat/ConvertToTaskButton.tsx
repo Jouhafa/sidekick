@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { createTask } from '@/actions/task'
 
 interface Props {
@@ -19,6 +19,7 @@ export function ConvertToTaskButton({
   isConverted,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isPending, startTransition] = useTransition()
 
   if (isConverted) {
     return (
@@ -26,6 +27,15 @@ export function ConvertToTaskButton({
         Task created
       </span>
     )
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
+    startTransition(async () => {
+      await createTask(projectId, workspaceId, formData)
+      setIsOpen(false)
+    })
   }
 
   return (
@@ -44,7 +54,7 @@ export function ConvertToTaskButton({
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
           <div className="bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-md mx-4">
             <h2 className="text-sm font-semibold text-gray-100 mb-4">Create task from message</h2>
-            <form action={createTask.bind(null, projectId, workspaceId)}>
+            <form onSubmit={handleSubmit}>
               <input type="hidden" name="sourceMessageId" value={messageId} />
 
               <div className="mb-4">
@@ -76,15 +86,17 @@ export function ConvertToTaskButton({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="text-sm text-gray-400 hover:text-gray-200 px-4 py-2 rounded-lg transition-colors"
+                  disabled={isPending}
+                  className="text-sm text-gray-400 hover:text-gray-200 px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all duration-200"
+                  disabled={isPending}
+                  className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all duration-200 disabled:opacity-50"
                 >
-                  Create task
+                  {isPending ? 'Creating...' : 'Create task'}
                 </button>
               </div>
             </form>

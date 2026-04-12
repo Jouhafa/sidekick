@@ -5,60 +5,19 @@ vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 
 import { createClient } from '@/lib/supabase/server'
-import { createServiceClient } from '@/lib/supabase/service'
 
 const mockCreateClient = vi.mocked(createClient)
-const mockCreateServiceClient = vi.mocked(createServiceClient)
 
-function buildUserClient(user: { id: string; email: string } | null) {
+function buildUserClient(
+  user: { id: string; email: string } | null,
+  rpcResult: { data: string | null; error: { message: string } | null } = { data: null, error: null }
+) {
   return {
     auth: {
       getUser: vi.fn().mockResolvedValue({ data: { user } }),
     },
+    rpc: vi.fn().mockResolvedValue(rpcResult),
   }
-}
-
-function buildServiceClient({
-  invite = null as {
-    id: string
-    workspace_id: string
-    invited_email: string
-    token: string
-    invited_by: string | null
-    accepted_at: string | null
-    expires_at: string
-    created_at: string
-  } | null,
-  inviteError = null as Error | null,
-  memberError = null as Error | null,
-} = {}) {
-  const inviteSelectChain = {
-    eq: vi.fn().mockReturnThis(),
-    is: vi.fn().mockReturnThis(),
-    gt: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: invite, error: inviteError }),
-  }
-  const memberInsertChain = Promise.resolve({ data: null, error: memberError })
-  const inviteUpdateChain = {
-    eq: vi.fn().mockResolvedValue({ data: null, error: null }),
-  }
-
-  const fromMock = vi.fn().mockImplementation((table: string) => {
-    if (table === 'invites') {
-      return {
-        select: vi.fn().mockReturnValue(inviteSelectChain),
-        update: vi.fn().mockReturnValue(inviteUpdateChain),
-      }
-    }
-    if (table === 'workspace_members') {
-      return {
-        insert: vi.fn().mockReturnValue(memberInsertChain),
-      }
-    }
-    return {}
-  })
-
-  return { from: fromMock }
 }
 
 describe('GET /api/invites/accept', () => {
@@ -69,7 +28,6 @@ describe('GET /api/invites/accept', () => {
 
   it('redirects to /login when no token param', async () => {
     mockCreateClient.mockReturnValue(buildUserClient({ id: 'user-1', email: 'u@e.com' }) as any)
-    mockCreateServiceClient.mockReturnValue(buildServiceClient() as any)
 
     const { GET } = await import('@/app/api/invites/accept/route')
     const request = new NextRequest('http://localhost:3000/api/invites/accept')
@@ -84,7 +42,6 @@ describe('GET /api/invites/accept', () => {
 
   it('redirects to /login with ?next= when unauthenticated user clicks invite', async () => {
     mockCreateClient.mockReturnValue(buildUserClient(null) as any)
-    mockCreateServiceClient.mockReturnValue(buildServiceClient() as any)
 
     const { GET } = await import('@/app/api/invites/accept/route')
     const request = new NextRequest('http://localhost:3000/api/invites/accept?token=abc123')
@@ -95,26 +52,16 @@ describe('GET /api/invites/accept', () => {
     const location = response.headers.get('location')
     expect(location).toContain('/login')
     expect(location).toContain('next=')
-    // The next param value is URL-encoded — decode before asserting path presence
     const decodedLocation = decodeURIComponent(location ?? '')
     expect(decodedLocation).toContain('/api/invites/accept')
   })
 
-  it('inserts workspace_member with role=member, updates invite, redirects to workspace for valid token + auth user', async () => {
-    const fakeInvite = {
-      id: 'invite-001',
-      workspace_id: 'ws-xyz',
-      invited_email: 'collab@example.com',
-      token: 'validtoken123',
-      invited_by: 'user-owner',
-      accepted_at: null,
-      expires_at: new Date(Date.now() + 86400000).toISOString(),
-      created_at: new Date().toISOString(),
-    }
-
-    mockCreateClient.mockReturnValue(buildUserClient({ id: 'user-collab', email: 'collab@example.com' }) as any)
-    const serviceClient = buildServiceClient({ invite: fakeInvite })
-    mockCreateServiceClient.mockReturnValue(serviceClient as any)
+  it('calls rpc accept_workspace_invite and redirects to workspace on success', async () => {
+    const client = buildUserClient(
+      { id: 'user-collab', email: 'collab@example.com' },
+      { data: 'ws-xyz', error: null }
+    )
+    mockCreateClient.mockReturnValue(client as any)
 
     const { GET } = await import('@/app/api/invites/accept/route')
     const request = new NextRequest('http://localhost:3000/api/invites/accept?token=validtoken123')
@@ -124,18 +71,15 @@ describe('GET /api/invites/accept', () => {
     expect(response.status).toBe(307)
     const location = response.headers.get('location')
     expect(location).toContain('/ws-xyz')
-
-    // Verify workspace_members insert called
-    expect(serviceClient.from).toHaveBeenCalledWith('workspace_members')
-
-    // Verify invite update was called (select + update on invites table)
-    expect(serviceClient.from).toHaveBeenCalledWith('invites')
+    expect(client.rpc).toHaveBeenCalledWith('accept_workspace_invite', { invite_token: 'validtoken123' })
   })
 
-  it('redirects to /login?error=invite_invalid when token is expired', async () => {
-    // Service client returns null (expired invite filtered out by .gt('expires_at'))
-    mockCreateClient.mockReturnValue(buildUserClient({ id: 'user-1', email: 'u@e.com' }) as any)
-    mockCreateServiceClient.mockReturnValue(buildServiceClient({ invite: null }) as any)
+  it('redirects to /login?error=invite_invalid when rpc returns error (expired or already accepted)', async () => {
+    const client = buildUserClient(
+      { id: 'user-1', email: 'u@e.com' },
+      { data: null, error: { message: 'invite expired or not found' } }
+    )
+    mockCreateClient.mockReturnValue(client as any)
 
     const { GET } = await import('@/app/api/invites/accept/route')
     const request = new NextRequest('http://localhost:3000/api/invites/accept?token=expiredtoken')
@@ -148,10 +92,12 @@ describe('GET /api/invites/accept', () => {
     expect(location).toContain('error=invite_invalid')
   })
 
-  it('redirects to /login?error=invite_invalid when token is already accepted (accepted_at IS NULL filter removes it)', async () => {
-    // Service client returns null (already-accepted invite filtered out by .is('accepted_at', null))
-    mockCreateClient.mockReturnValue(buildUserClient({ id: 'user-1', email: 'u@e.com' }) as any)
-    mockCreateServiceClient.mockReturnValue(buildServiceClient({ invite: null }) as any)
+  it('redirects to /login?error=invite_invalid when rpc returns null workspaceId', async () => {
+    const client = buildUserClient(
+      { id: 'user-1', email: 'u@e.com' },
+      { data: null, error: null }
+    )
+    mockCreateClient.mockReturnValue(client as any)
 
     const { GET } = await import('@/app/api/invites/accept/route')
     const request = new NextRequest('http://localhost:3000/api/invites/accept?token=alreadyaccepted')

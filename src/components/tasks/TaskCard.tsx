@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useTransition } from 'react'
 import { updateTask, deleteTask } from '@/actions/task'
 import type { Database } from '@/types/database.types'
 
@@ -10,11 +11,25 @@ export interface TaskCardProps {
   workspaceId: string
   projectId: string
   profileMap: Record<string, { displayName: string }>
+  currentUserId: string
+  collaboratorId: string | null
   /** Optional: override "now" for deterministic testing. Defaults to `new Date()` in production. */
   mockNow?: Date
 }
 
-export function TaskCard({ task, workspaceId, projectId, profileMap, mockNow }: TaskCardProps) {
+export function TaskCard({
+  task,
+  workspaceId,
+  projectId,
+  profileMap,
+  currentUserId,
+  collaboratorId,
+  mockNow,
+}: TaskCardProps) {
+  const [editingTitle, setEditingTitle] = useState(false)
+  const [titleValue, setTitleValue] = useState(task.title)
+  const [, startTransition] = useTransition()
+
   const assigneeName = task.assignee_id
     ? (profileMap[task.assignee_id]?.displayName ?? 'Unassigned')
     : 'Unassigned'
@@ -35,6 +50,25 @@ export function TaskCard({ task, workspaceId, projectId, profileMap, mockNow }: 
     shipped: 'bg-green-500/20 text-green-400 border border-green-500/30',
   }
 
+  function cycleAssignee() {
+    const memberIds = [currentUserId, collaboratorId].filter(Boolean) as string[]
+    if (memberIds.length === 0) return
+    const currentIdx = task.assignee_id ? memberIds.indexOf(task.assignee_id) : -1
+    const nextAssigneeId = memberIds[(currentIdx + 1) % memberIds.length]
+    const formData = new FormData()
+    formData.set('assignee_id', nextAssigneeId)
+    startTransition(async () => { await boundUpdateTask(formData) })
+  }
+
+  function commitTitleEdit() {
+    setEditingTitle(false)
+    if (titleValue.trim() && titleValue.trim() !== task.title) {
+      const formData = new FormData()
+      formData.set('title', titleValue.trim())
+      startTransition(async () => { await boundUpdateTask(formData) })
+    }
+  }
+
   return (
     <div
       className={
@@ -42,13 +76,38 @@ export function TaskCard({ task, workspaceId, projectId, profileMap, mockNow }: 
         (isOverdue ? ' border border-red-500' : ' border border-gray-800/60')
       }
     >
-      {/* Title */}
-      <p className="text-gray-100 text-sm font-medium">{task.title}</p>
+      {/* Title — click to edit inline */}
+      {editingTitle ? (
+        <input
+          autoFocus
+          value={titleValue}
+          onChange={(e) => setTitleValue(e.target.value)}
+          onBlur={commitTitleEdit}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') commitTitleEdit()
+            if (e.key === 'Escape') { setTitleValue(task.title); setEditingTitle(false) }
+          }}
+          className="bg-gray-700 text-gray-100 text-sm rounded px-2 py-1 outline-none focus:ring-1 focus:ring-violet-500 w-full"
+        />
+      ) : (
+        <p
+          className="text-gray-100 text-sm font-medium cursor-text hover:text-white"
+          onClick={() => setEditingTitle(true)}
+          title="Click to edit"
+        >
+          {task.title}
+        </p>
+      )}
 
-      {/* Assignee badge */}
-      <span className="inline-block bg-violet-700 text-white text-xs px-2 py-0.5 rounded-full w-fit">
+      {/* Assignee badge — click to cycle through members */}
+      <button
+        type="button"
+        onClick={cycleAssignee}
+        className="inline-block bg-violet-700 hover:bg-violet-600 text-white text-xs px-2 py-0.5 rounded-full w-fit transition-colors text-left"
+        title="Click to reassign"
+      >
         {assigneeName}
-      </span>
+      </button>
 
       {/* Due date */}
       {dueDateDisplay && (

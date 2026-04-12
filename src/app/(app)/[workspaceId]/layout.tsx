@@ -1,22 +1,24 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { WorkspaceShell } from '@/components/shell/WorkspaceShell'
-import { DEV_BYPASS, DEV_PROJECT_ID, DEV_USER, DEV_COLLABORATOR_ID } from '@/lib/dev-auth'
+import { DEV_BYPASS, DEV_PROJECT_ID, DEV_USER, DEV_COLLABORATOR_ID, DEV_WORKSPACE_ID } from '@/lib/dev-auth'
 
 type Member = { userId: string; displayName: string }
+type Workspace = { id: string; name: string }
 
 export default async function WorkspaceLayout({
   children,
   params,
 }: {
   children: React.ReactNode
-  params: { workspaceId: string }
+  params: Promise<{ workspaceId: string }>
 }) {
-  const { workspaceId } = params
+  const { workspaceId } = await params
 
   let projects: { id: string; name: string }[] = []
   let workspaceName = 'Workspace'
   let members: Member[] = []
+  let userWorkspaces: Workspace[] = []
 
   if (DEV_BYPASS) {
     projects = [{ id: DEV_PROJECT_ID, name: 'Demo Project' }]
@@ -25,6 +27,7 @@ export default async function WorkspaceLayout({
       { userId: DEV_USER.id, displayName: 'Dev User' },
       { userId: DEV_COLLABORATOR_ID, displayName: 'Collaborator' },
     ]
+    userWorkspaces = [{ id: DEV_WORKSPACE_ID, name: 'Dev Workspace' }]
   } else {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -39,8 +42,8 @@ export default async function WorkspaceLayout({
 
     if (!membership) redirect('/')
 
-    // Fetch workspace name, projects, and members in parallel
-    const [workspaceResult, projectsResult, membersResult] = await Promise.all([
+    // Fetch workspace name, projects, members, and all user workspaces in parallel
+    const [workspaceResult, projectsResult, membersResult, allWorkspacesResult] = await Promise.all([
       supabase
         .from('workspaces')
         .select('name')
@@ -56,6 +59,10 @@ export default async function WorkspaceLayout({
         .from('workspace_members')
         .select('user_id, user_profiles(display_name)')
         .eq('workspace_id', workspaceId),
+      supabase
+        .from('workspace_members')
+        .select('workspace_id, workspaces(name)')
+        .eq('user_id', user.id),
     ])
 
     workspaceName = workspaceResult.data?.name ?? 'Workspace'
@@ -70,6 +77,14 @@ export default async function WorkspaceLayout({
         displayName: profile?.display_name ?? 'Someone',
       })
     }
+
+    for (const m of allWorkspacesResult.data ?? []) {
+      const ws = Array.isArray(m.workspaces) ? m.workspaces[0] : m.workspaces
+      userWorkspaces.push({
+        id: m.workspace_id,
+        name: ws?.name ?? 'Workspace',
+      })
+    }
   }
 
   return (
@@ -78,6 +93,7 @@ export default async function WorkspaceLayout({
       workspaceName={workspaceName}
       projects={projects}
       members={members}
+      userWorkspaces={userWorkspaces}
     >
       {children}
     </WorkspaceShell>

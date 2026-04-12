@@ -24,6 +24,9 @@ export async function createTask(
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
+  const assigneeId = formData.get('assignee_id') as string | null
+  const dueDate = formData.get('due_date') as string | null
+
   const { data: task, error } = await supabase
     .from('tasks')
     .insert({
@@ -32,6 +35,8 @@ export async function createTask(
       title: title.trim(),
       description: description?.trim() || null,
       created_by: user.id,
+      assignee_id: assigneeId?.trim() || null,
+      due_date: dueDate?.trim() || null,
       // status defaults to 'cooking' via DB DEFAULT — do not pass it here
     })
     .select('id')

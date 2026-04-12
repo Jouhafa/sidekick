@@ -10,9 +10,9 @@ import {
 export default async function ProjectPage({
   params,
 }: {
-  params: { workspaceId: string; projectId: string }
+  params: Promise<{ workspaceId: string; projectId: string }>
 }) {
-  const { workspaceId, projectId } = params
+  const { workspaceId, projectId } = await params
 
   let currentUserId: string
   let messages: any[] = []

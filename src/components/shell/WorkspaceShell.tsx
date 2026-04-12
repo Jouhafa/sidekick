@@ -5,18 +5,21 @@ import { Sidebar } from '@/components/shell/Sidebar'
 
 type Project = { id: string; name: string }
 type Member = { userId: string; displayName: string }
+type Workspace = { id: string; name: string }
 
 export function WorkspaceShell({
   workspaceId,
   workspaceName,
   projects,
   members,
+  userWorkspaces,
   children,
 }: {
   workspaceId: string
   workspaceName: string
   projects: Project[]
   members: Member[]
+  userWorkspaces: Workspace[]
   children: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -36,6 +39,7 @@ export function WorkspaceShell({
         workspaceName={workspaceName}
         projects={projects}
         members={members}
+        userWorkspaces={userWorkspaces}
         open={open}
         onClose={() => setOpen(false)}
       />

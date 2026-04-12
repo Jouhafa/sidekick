@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
 export function LoginForm() {
@@ -12,6 +12,10 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null)
   const supabase = createClient()
   const router = useRouter()
+  const searchParams = useSearchParams()
+
+  // After login, go to ?next= if present (e.g. invite accept URL), otherwise root
+  const next = searchParams.get('next') ?? '/'
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -23,7 +27,7 @@ export function LoginForm() {
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
 
     if (!signInError) {
-      router.push('/')
+      router.push(next)
       router.refresh()
       return
     }
@@ -35,7 +39,7 @@ export function LoginForm() {
         // Sign up succeeded — sign in now
         const { error: retryError } = await supabase.auth.signInWithPassword({ email, password })
         if (!retryError) {
-          router.push('/')
+          router.push(next)
           router.refresh()
           return
         }

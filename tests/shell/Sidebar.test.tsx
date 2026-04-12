@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(),
+  useRouter: vi.fn(() => ({ push: vi.fn() })),
 }))
 
 vi.mock('next/link', () => ({
@@ -13,10 +14,17 @@ vi.mock('next/link', () => ({
 
 vi.mock('@/actions/project', () => ({
   createProject: vi.fn(),
+  deleteProject: vi.fn(),
 }))
 
 vi.mock('@/actions/workspace', () => ({
   createInvite: vi.fn(),
+}))
+
+vi.mock('@/lib/supabase/client', () => ({
+  createClient: vi.fn(() => ({
+    auth: { signOut: vi.fn() },
+  })),
 }))
 
 import { usePathname } from 'next/navigation'
@@ -38,6 +46,7 @@ const defaultProps = {
   workspaceName: 'My Workspace',
   projects: sampleProjects,
   members: sampleMembers,
+  userWorkspaces: [{ id: 'ws-1', name: 'My Workspace' }],
 }
 
 beforeEach(() => {

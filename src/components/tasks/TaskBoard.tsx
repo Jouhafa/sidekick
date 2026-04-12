@@ -118,6 +118,8 @@ export function TaskBoard({
                     workspaceId={workspaceId}
                     projectId={projectId}
                     profileMap={profileMap}
+                    currentUserId={currentUserId}
+                    collaboratorId={collaboratorId}
                   />
                 ))
               )}

@@ -9,7 +9,16 @@ type Message = Database['public']['Tables']['messages']['Row']
 // ---------------------------------------------------------------------------
 
 // We keep references to mocked fns so tests can assert on them
-const mockInsert = vi.fn().mockResolvedValue({ error: null })
+// insert() now chains .select().single() — echo inserted data back as the "real" row
+const mockSingle = vi.fn()
+const mockSelectAfterInsert = vi.fn(() => ({ single: mockSingle }))
+const mockInsert = vi.fn((insertData: Record<string, unknown>) => {
+  mockSingle.mockResolvedValue({
+    data: { id: 'real-msg-id', converted_to_task_id: null, created_at: new Date().toISOString(), ...insertData },
+    error: null,
+  })
+  return { select: mockSelectAfterInsert }
+})
 const mockSubscribe = vi.fn()
 const mockRemoveChannel = vi.fn()
 
@@ -117,7 +126,14 @@ describe('ChatWindow', () => {
     mockChannel.track.mockReturnValue(mockChannel)
     mockChannel.untrack.mockReturnValue(mockChannel)
     mockChannel.presenceState.mockImplementation(() => mockPresenceState)
-    mockInsert.mockResolvedValue({ error: null })
+    mockSelectAfterInsert.mockReturnValue({ single: mockSingle })
+    mockInsert.mockImplementation((insertData: Record<string, unknown>) => {
+      mockSingle.mockResolvedValue({
+        data: { id: 'real-msg-id', converted_to_task_id: null, created_at: new Date().toISOString(), ...insertData },
+        error: null,
+      })
+      return { select: mockSelectAfterInsert }
+    })
   })
 
   it('renders all initialMessages on mount', () => {

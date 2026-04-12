@@ -39,9 +39,18 @@ export async function createInvite(workspaceId: string, invitedEmail: string) {
 
   if (error || !invite) throw new Error('Failed to create invite')
 
-  // Derive host from request headers — avoids hardcoding
-  const headersList = headers()
-  const host = headersList.get('host') ?? 'localhost:3000'
-  const protocol = host.startsWith('localhost') ? 'http' : 'https'
-  return `${protocol}://${host}/api/invites/accept?token=${invite.token}`
+  // Use explicit site URL env var if set (production), otherwise derive from headers (dev)
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : null) ??
+    (() => {
+      const headersList = headers()
+      const host = headersList.get('host') ?? 'localhost:3000'
+      const protocol = host.startsWith('localhost') ? 'http' : 'https'
+      return `${protocol}://${host}`
+    })()
+
+  return `${siteUrl}/api/invites/accept?token=${invite.token}`
 }

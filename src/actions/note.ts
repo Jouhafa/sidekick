@@ -77,6 +77,25 @@ export async function updateNote(
   // No revalidatePath — auto-save is silent; Realtime handles collaborator sync in plan 05-02
 }
 
+export async function renameNote(
+  noteId: string,
+  workspaceId: string,
+  projectId: string,
+  title: string
+) {
+  if (DEV_BYPASS) return
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
+
+  await supabase
+    .from('notes')
+    .update({ title: title.trim() || 'Untitled' })
+    .eq('id', noteId)
+
+  revalidatePath(`/${workspaceId}/${projectId}`)
+}
+
 export async function deleteNote(
   noteId: string,
   workspaceId: string,

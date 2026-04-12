@@ -5,9 +5,9 @@ import { DEV_BYPASS, DEV_PROJECT_ID } from '@/lib/dev-auth'
 export default async function WorkspacePage({
   params,
 }: {
-  params: { workspaceId: string }
+  params: Promise<{ workspaceId: string }>
 }) {
-  const { workspaceId } = params
+  const { workspaceId } = await params
 
   if (DEV_BYPASS) {
     redirect(`/${workspaceId}/${DEV_PROJECT_ID}`)

@@ -2,18 +2,21 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { createProject } from '@/actions/project'
+import { usePathname, useRouter } from 'next/navigation'
+import { createProject, deleteProject } from '@/actions/project'
 import { createInvite } from '@/actions/workspace'
+import { createClient } from '@/lib/supabase/client'
 
 type Project = { id: string; name: string }
 type Member = { userId: string; displayName: string }
+type Workspace = { id: string; name: string }
 
 export function Sidebar({
   workspaceId,
   workspaceName,
   projects,
   members,
+  userWorkspaces,
   open = true,
   onClose,
 }: {
@@ -21,10 +24,13 @@ export function Sidebar({
   workspaceName: string
   projects: Project[]
   members: Member[]
+  userWorkspaces: Workspace[]
   open?: boolean
   onClose?: () => void
 }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const [showWorkspacePicker, setShowWorkspacePicker] = useState(false)
   const [showInvite, setShowInvite] = useState(false)
   const [inviteEmail, setInviteEmail] = useState('')
   const [inviteLink, setInviteLink] = useState<string | null>(null)
@@ -54,6 +60,14 @@ export function Sidebar({
     setInviteEmail('')
   }
 
+  async function handleLogout() {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    router.push('/login')
+  }
+
+  const otherWorkspaces = userWorkspaces.filter((ws) => ws.id !== workspaceId)
+
   return (
     <nav
       className={`
@@ -73,7 +87,40 @@ export function Sidebar({
           >
             ×
           </button>
-          <h1 className="text-sm font-bold text-white truncate flex-1">{workspaceName}</h1>
+
+          {/* Workspace name — click to open switcher */}
+          <div className="relative flex-1 min-w-0">
+            <button
+              onClick={() => setShowWorkspacePicker((v) => !v)}
+              className="flex items-center gap-1 w-full text-left group"
+            >
+              <h1 className="text-sm font-bold text-white truncate flex-1">{workspaceName}</h1>
+              {otherWorkspaces.length > 0 && (
+                <svg
+                  className={`shrink-0 w-3 h-3 text-gray-500 group-hover:text-gray-300 transition-transform ${showWorkspacePicker ? 'rotate-180' : ''}`}
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              )}
+            </button>
+
+            {showWorkspacePicker && otherWorkspaces.length > 0 && (
+              <div className="absolute top-full left-0 mt-1 w-52 bg-gray-900 border border-gray-700 rounded-lg shadow-xl z-10 overflow-hidden">
+                {otherWorkspaces.map((ws) => (
+                  <Link
+                    key={ws.id}
+                    href={`/${ws.id}`}
+                    onClick={() => { setShowWorkspacePicker(false); onClose?.() }}
+                    className="block px-3 py-2.5 text-sm text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                  >
+                    {ws.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
           <button
             onClick={() => { setShowInvite((v) => !v); resetInvite() }}
             className={`shrink-0 px-2.5 py-1 text-xs rounded-md font-medium transition-colors ${
@@ -166,11 +213,11 @@ export function Sidebar({
             const href = `/${workspaceId}/${project.id}`
             const isActive = pathname.startsWith(href)
             return (
-              <li key={project.id}>
+              <li key={project.id} className="group flex items-center gap-1">
                 <Link
                   href={href}
                   onClick={onClose}
-                  className={`flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[40px] ${
+                  className={`flex-1 flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[40px] ${
                     isActive
                       ? 'bg-gray-700 text-white'
                       : 'text-gray-400 hover:bg-gray-800 hover:text-white'
@@ -178,13 +225,27 @@ export function Sidebar({
                 >
                   {project.name}
                 </Link>
+                <form action={deleteProject.bind(null, project.id, workspaceId)}>
+                  <button
+                    type="submit"
+                    aria-label="Delete project"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 text-gray-600 hover:text-red-400 rounded"
+                    onClick={(e) => {
+                      if (!confirm(`Delete "${project.name}"?`)) e.preventDefault()
+                    }}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </form>
               </li>
             )
           })}
         </ul>
       </div>
 
-      {/* Bottom: add project + settings */}
+      {/* Bottom: add project + settings + logout */}
       <div className="p-3 border-t border-gray-800 space-y-2">
         <form action={createProject.bind(null, workspaceId)}>
           <input
@@ -215,6 +276,12 @@ export function Sidebar({
           <span>Settings</span>
           <span className="text-xs text-gray-600">WhatsApp</span>
         </Link>
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center px-3 py-2.5 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-800 hover:text-gray-300 transition-colors min-h-[40px] text-left"
+        >
+          Sign out
+        </button>
       </div>
     </nav>
   )

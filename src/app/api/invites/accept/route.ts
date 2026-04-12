@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { createServiceClient } from '@/lib/supabase/service'
 
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get('token')
@@ -8,7 +7,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  // 1. Authenticate the requesting user
+  // Require the user to be logged in first
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) {
@@ -17,33 +16,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  // 2. Look up invite via service role client (bypasses RLS — user is not yet a member)
-  const serviceClient = createServiceClient()
-  const { data: invite } = await serviceClient
-    .from('invites')
-    .select('*')
-    .eq('token', token)
-    .is('accepted_at', null)
-    .gt('expires_at', new Date().toISOString())
-    .single()
+  // Accept the invite via SECURITY DEFINER RPC — bypasses RLS, no service key needed
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: workspaceId, error } = await (supabase as any)
+    .rpc('accept_workspace_invite', { invite_token: token })
 
-  if (!invite) {
+  if (error || !workspaceId) {
     return NextResponse.redirect(new URL('/login?error=invite_invalid', request.url))
   }
 
-  // 3. Add user to workspace
-  const { error: memberError } = await serviceClient
-    .from('workspace_members')
-    .insert({ workspace_id: invite.workspace_id, user_id: user.id, role: 'member' })
-
-  // Ignore memberError — user may already be a member (duplicate key); redirect to workspace anyway
-  void memberError
-
-  // 4. Mark invite as accepted (service role — invites UPDATE has no RLS policy for non-members)
-  await serviceClient
-    .from('invites')
-    .update({ accepted_at: new Date().toISOString() })
-    .eq('id', invite.id)
-
-  return NextResponse.redirect(new URL(`/${invite.workspace_id}`, request.url))
+  return NextResponse.redirect(new URL(`/${workspaceId}`, request.url))
 }

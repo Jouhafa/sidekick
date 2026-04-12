@@ -44,6 +44,8 @@ describe('TaskCard overdue highlighting', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId={null}
         mockNow={NOW}
       />
     )
@@ -60,6 +62,8 @@ describe('TaskCard overdue highlighting', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId={null}
         mockNow={NOW}
       />
     )
@@ -75,6 +79,8 @@ describe('TaskCard overdue highlighting', () => {
         workspaceId="ws-1"
         projectId="proj-1"
         profileMap={profileMap}
+        currentUserId="user-1"
+        collaboratorId={null}
         mockNow={NOW}
       />
     )

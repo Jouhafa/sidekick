@@ -13,6 +13,7 @@ interface Props {
   currentUserId: string
   initialMessages: Message[]
   profileMap: Record<string, { displayName: string }>
+  onNewMessage?: () => void
 }
 
 export function ChatWindow({
@@ -21,6 +22,7 @@ export function ChatWindow({
   currentUserId,
   initialMessages,
   profileMap,
+  onNewMessage,
 }: Props) {
   const supabase = createClient()
   const [messages, setMessages] = useState<Message[]>(initialMessages)
@@ -55,6 +57,10 @@ export function ChatWindow({
             if (prev.some((m) => m.id === newMsg.id)) return prev
             return [...prev, newMsg]
           })
+          // Notify parent of incoming message from someone else
+          if (newMsg.sender_id !== currentUserId) {
+            onNewMessage?.()
+          }
         }
       )
       .on('presence', { event: 'sync' }, () => {
@@ -111,16 +117,19 @@ export function ChatWindow({
     setMessages((prev) => [...prev, optimisticMsg])
     setInput('')
 
-    const { error } = await supabase.from('messages').insert({
+    const { data: inserted, error } = await supabase.from('messages').insert({
       project_id: projectId,
       workspace_id: workspaceId,
       sender_id: currentUserId,
       content,
-    })
+    }).select().single()
 
     if (error) {
       // Roll back the optimistic message on error
       setMessages((prev) => prev.filter((m) => m.id !== tempId))
+    } else if (inserted) {
+      // Replace temp message with the real DB row so realtime dedup works correctly
+      setMessages((prev) => prev.map((m) => m.id === tempId ? inserted : m))
     }
   }
 
